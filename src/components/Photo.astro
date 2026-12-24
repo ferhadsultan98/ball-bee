@@ -1,0 +1,8 @@
+---
+// One of BalBee's own photos, whole and uncut, with its caption under it.
+import sizes from '../data/photos.json';
+import { copy } from '../content/index.js';
+const { lang, n, eager = false } = Astro.props;
+const [w, h] = sizes[`g${n}`];
+---
+<figure class="photo" style={`--w:${(w / h).toFixed(4)}`}><img src={`/media/photo/g${n}.webp`} width={w} height={h} alt="" loading={eager ? 'eager' : 'lazy'} /><figcaption>{copy[lang].gallery.alts[n - 1]}</figcaption></figure>

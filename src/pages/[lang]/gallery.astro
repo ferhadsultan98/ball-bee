@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Top from '../../components/Top.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import { INSTAGRAM, LANGS, copy, everywhere, url } from '../../content/index.js';
+import { albumLd } from '../../data/ld.js';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const c = copy[lang];
+const t = c.gallery;
+const a = c.more.album;
+---
+<Base lang={lang} title={`${t.title} | BalBee`} description={t.description} path={everywhere('gallery')} here="gallery" kind="CollectionPage" image="/og/gallery.jpg" trail={[[c.nav.gallery, url(lang, 'gallery')]]} data={[albumLd(lang, t.alts.map((x, i) => [`/media/photo/g${i + 1}.webp`, x]))]}>
+  <Top lang={lang} h1={t.h1} lead={t.lead} kind="pour" still="wall" />
+  <section class="album"><h2 class="album__word">{a.apiary}</h2><div class="album__row">{[2, 5, 7].map((n) => <Photo lang={lang} n={n} />)}</div></section>
+  <section class="album album--comb"><Photo lang={lang} n={3} /><div><h2 class="album__word">{a.comb}</h2><p>{c.home.path.steps[1].d}</p></div><Photo lang={lang} n={4} /></section>
+  <section class="album"><h2 class="album__word">{a.jars}</h2>
+    <div class="album__row">{[1, 8].map((n) => <Photo lang={lang} n={n} />)}</div>
+    <div class="album__row"><Photo lang={lang} n={9} /><Photo lang={lang} n={6} /><div class="album__shop pool"><p class="h3 head-font">{c.products.lead}</p><a class="btn btn--ink" href={url(lang, 'products')}>{c.home.choose}<Icon name="arrow" /></a></div></div>
+  </section>
+  <section class="near"><h2 class="album__word">{a.close}</h2><ul>{['bee', 'hive', 'bees'].map((f) => <li><video data-film={f} data-auto data-poster={`/media/film/${f}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></li>)}</ul><p>{a.closeNote}</p></section>
+  <a class="follow" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span class="h2 head-font">{a.follow}</span><span>@balbee_ariciliq</span></a>
+</Base>

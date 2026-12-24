@@ -1,0 +1,20 @@
+---
+// How much of each product a day: what every product page says, on one sheet.
+import Art from './Art.astro';
+import { PRODUCTS, copy, product, url } from '../content/index.js';
+const { lang } = Astro.props;
+const c = copy[lang];
+const list = PRODUCTS.map((p) => product(lang, p));
+---
+<section class="daily wrap">
+  <h2 class="h2" data-words>{c.more.daily}</h2>
+  <ul>{list.map((p) => { const child = p.take.find(([k]) => k.includes('3')); return (
+    <li>
+      <Art item={p} />
+      <h3 class="h3"><a href={url(lang, 'products', p.slug)}>{p.name}</a></h3>
+      <p><b>{p.take[0][0]}</b>{p.take[0][1]}</p>
+      <p><b>{child[0]}</b>{child[1]}</p>
+    </li>
+  ); })}</ul>
+  <p class="small">{c.products.note}</p>
+</section>

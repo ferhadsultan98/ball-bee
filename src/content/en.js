@@ -1,0 +1,281 @@
+// All English texts. Facts come only from balbee.az (December 2026); product texts are translated from Azerbaijani,
+// because the old site had them in one language only.
+export default {
+  code: 'en', name: 'English', locale: 'en_GB',
+  skip: 'Skip to content',
+  hello: 'Hello, I’m writing from the BalBee website.',
+  orderText: (p) => `Hello, I’d like to order ${p.name} (${p.size}).`,
+  nav: { label: 'Main menu', langs: 'Language', open: 'Open menu', close: 'Close menu', home: 'Home', products: 'Products', about: 'About us', learn: 'About honey', gallery: 'Gallery', blog: 'Journal', contact: 'Contact', order: 'Order', call: 'Call us', crumbs: 'You are here' },
+  ui: { write: 'Message on WhatsApp', pause: 'Pause motion', play: 'Resume motion', turn: 'Turn the jar', prev: 'Previous', next: 'Next', close: 'Close', of: '/', scroll: 'Position on the page' },
+
+  home: {
+    title: 'Natural Azerbaijani honey from the beekeeper | BalBee',
+    description: 'Natural honey from the Garayazi forest, Azerbaijan: 1 kg of honey {mese-cemen}, comb honey {petek}, bee bread {perqa}. Never heated, nothing added. Order on WhatsApp.',
+    h1: 'Honey from the Garayazi forest',
+    lead: 'Our bees gather it from acacia and wildflowers on the bank of the Kura. We strain it without heating, fill the jars and add nothing.',
+    choose: 'See the products',
+    creed: 'Experienced beekeepers gather our honey. No sugar and no fillers go into it: it reaches your table the way the bees made it.',
+    path: {
+      title: 'From flower to jar',
+      intro: 'From the comb to the jar, every step passes through our own hands.',
+      steps: [
+        { t: 'Nectar', d: 'Bees visit acacia, tamarisk and wildflowers and carry the nectar home.' },
+        { t: 'Comb', d: 'In the comb the nectar ripens, ferments and turns into honey on its own. The bees seal every full cell with wax.' },
+        { t: 'Straining', d: 'We strain the honey without heating it and add nothing.' },
+        { t: 'Jar', d: 'We pack it ourselves, so it comes to you straight from the beekeeper.' },
+      ],
+    },
+    shelf: { title: 'Six products from one apiary', intro: 'We select, strain and pack each of them by hand.', all: 'All products', more: 'See details' },
+    good: {
+      title: 'A small spoon goes a long way',
+      items: [
+        { icon: 'energy', t: 'Gives energy', d: 'Its natural sugars keep you going through the day.' },
+        { icon: 'shield', t: 'Supports immunity', d: 'Rich in antioxidants that help protect the body.' },
+        { icon: 'wound', t: 'Helps wounds', d: 'Its antibacterial properties help a wound to heal.' },
+        { icon: 'belly', t: 'Easy on digestion', d: 'Supports a healthy gut.' },
+        { icon: 'skin', t: 'Moisturises skin', d: 'A natural moisturiser that looks after your skin.' },
+      ],
+      note: 'Honey is food, not medicine. If you are ill, talk to your doctor.',
+    },
+    place: { title: 'Our apiary is in Aghstafa', text: 'The Garayazi forest on the bank of the Kura is full of acacia, tamarisk and wildflowers. These photos show our own apiary and our own jars.', more: 'See the gallery' },
+    learn: { title: 'About honey', intro: 'Short reads on what honey is good for, where it comes from and how it is made.' },
+    quotes: { title: 'What has been said about honey' },
+    journal: { title: 'From the journal', all: 'All posts' },
+  },
+
+  call: { title: 'Not sure which honey to choose?', text: 'Message us on WhatsApp or give us a call. We’ll pick the right one together.' },
+  foot: { line: 'Natural honey from the Garayazi forest', pages: 'Pages', contact: 'Contact', rights: 'All rights reserved.' },
+  place: { address: 'Garayazi forest, Aghstafa district', map: 'Open in Maps' },
+
+  quotes: [
+    { q: 'Life is a flower of which love is the honey.', who: 'Victor Hugo', role: 'French writer' },
+    { q: 'Bees are small creatures, yet the honey they make is a great gift to humankind.', who: 'Aristotle', role: 'philosopher and scientist' },
+    { q: 'Honey is nature’s most precious gift, a source of both healing and long life.', who: 'Hippocrates', role: 'ancient Greek physician' },
+  ],
+
+  about: {
+    title: 'About BalBee, an apiary in Aghstafa, Azerbaijan', description: 'BalBee makes natural honey with nothing added from the flowers of the Garayazi forest in Aghstafa, gathered by experienced beekeepers.',
+    h1: 'The bees make it, we look after it', lead: 'BalBee keeps bees in Aghstafa, in the Garayazi forest on the bank of the Kura.',
+    story: { title: 'What we do', text: ['Experienced beekeepers gather our honey in an entirely natural way, and nothing is added to it.', 'We want everyone who cares about eating well to have real honey on the table. That is our mission.'] },
+    values: { title: 'Why our honey', items: [
+      { t: 'Natural', d: 'No additives, no sugar, no fillers. Only the bees’ work goes into the jar.' },
+      { t: 'Local', d: 'The rich flora of the Garayazi forest on the Kura, in Aghstafa district.' },
+      { t: 'Open', d: 'We tell you plainly where each product comes from and what is in it.' },
+    ] },
+    label: 'Our label says: “Thank you for supporting a small business.”',
+  },
+
+  products: {
+    title: 'Honey prices: 1 kg of natural honey from {mese-cemen}', description: 'Forest and mountain honey {dag}, comb honey {petek}, bee bread {perqa}, bee pollen and zabrus {zabrus}. Sizes, prices and what sets each product apart.',
+    h1: 'Our products', lead: 'From forest honey to bee bread, all with nothing added and straight from the beekeeper.',
+    how: 'We take orders on WhatsApp and usually reply within a few minutes.',
+    size: 'Size', about: 'About this product', inside: 'What is in it', from: 'The plants it comes from', good: 'Benefits', take: 'How to take it', care: 'Who should be careful', others: 'Other products',
+    updated: 'Prices as of', facts: ['Nothing added', 'Straight from the beekeeper'], forest: 'From the Garayazi forest',
+    note: 'Bee products are food, not medicine. This page does not replace your doctor’s advice.',
+  },
+  items: {
+    'mese-cemen': {
+      title: 'Forest and meadow honey, 1 kg: price, benefits', name: 'Forest and meadow honey', size: '1 kg', short: 'Dozens of flowers in one jar: red and white acacia, tamarisk, meadow herbs.',
+      description: 'Forest and meadow honey, 1 kg, {mese-cemen}. A multifloral honey from the acacia, tamarisk and wildflowers of the Garayazi forest. What is in it and how to take it.',
+      about: ['The bees gather this honey not from one plant but from many wildflowers and medicinal herbs of the forest and meadow. That is why it is also called multifloral honey.', 'Most of it is gathered in spring and summer, in the woods of the Garayazi State Reserve along the Kura.'],
+      from: ['Red acacia', 'White acacia', 'Tamarisk', 'Clover', 'Wild rue', 'Sage', 'Chamomile', 'Thyme', 'Lemon balm'],
+      inside: [['Natural sugars', 'fructose, glucose'], ['Vitamins', 'B1, B2, B6, C, E, K'], ['Minerals', 'iron, magnesium, potassium, calcium, phosphorus, zinc'], ['Also', 'amino acids, enzymes, traces of pollen, essential oils, antioxidants']],
+      insideNote: 'The composition changes with the plants the bees have visited.',
+      good: [['Immunity', 'Supports the body’s resistance.'], ['Colds', 'People take it for a sore throat, a cough or a runny nose.'], ['Heart and vessels', 'Supports circulation.'], ['Sleep and calm', 'Helps to ease tiredness and tension.'], ['Digestion', 'Good for the gut flora.'], ['Skin', 'Used in face masks and cosmetic mixtures.']],
+      take: [['Adults', '1–2 tablespoons a day, morning and evening, before or after a meal.'], ['Children over 3', '1 teaspoon a day.'], ['With what', 'On its own on an empty stomach, or stirred into warm water. Lemon, ginger, milk and herbal tea go well with it.'], ['As a face mask', 'Mix honey, olive oil and lemon and apply to the skin.']],
+      care: ['Not recommended if you are allergic to bee products.', 'Never give honey to a child under 1 year: there is a risk of botulism.', 'If you have diabetes, talk to your doctor first.', 'Pregnant and breastfeeding women should eat only natural honey that has been tested.'],
+    },
+    dag: {
+      title: 'Mountain honey, 1 kg: price and benefits', name: 'Mountain honey', size: '1 kg', short: 'Linden, rosehip, thyme and mountain mint. Dark, with a strong aroma.',
+      description: 'Mountain honey, 1 kg, {dag}. A fragrant honey from the flowers and herbs of high mountain meadows. What is in it and how to take it.',
+      about: ['Bees gather mountain honey from the flowers and medicinal herbs of high mountain areas. People rarely disturb these places, so they stay clean.', 'Its colour runs from yellowish brown to dark brown, and its aroma is strong and very much its own.'],
+      from: ['Linden', 'Christ’s thorn', 'Blackberry', 'Rosehip', 'Thyme', 'Lemon balm', 'Mountain mint', 'Oregano', 'Chamomile', 'Saffron', 'Clover'],
+      inside: [['Natural sugars', 'fructose, glucose'], ['Vitamins', 'B1, B2, B3, B6, C, K'], ['Minerals', 'potassium, iron, magnesium, zinc, calcium'], ['Enzymes', 'diastase, invertase, glucose oxidase'], ['Also', 'amino acids, antioxidants, flavonoids']],
+      insideNote: 'The composition changes with the place and the plants that grow there.',
+      good: [['Immunity', 'Supports the body’s resistance.'], ['Colds', 'People take it for a cough or a sore throat.'], ['Mind', 'Helps to ease mental tiredness.'], ['Heart and vessels', 'Supports circulation.'], ['Digestion', 'Helps to settle the stomach.'], ['Skin', 'Also applied to the skin for its antibacterial properties.']],
+      take: [['Adults', '1–2 tablespoons a day, in the morning on an empty stomach or before bed.'], ['Children over 3', '1 teaspoon a day.'], ['With what', 'Best on its own. Also good with warm water, milk or herbal tea, and with lemon, ginger or cinnamon.'], ['Keep in mind', 'Don’t stir it into boiling water: the enzymes are lost. Warm water is enough.']],
+      care: ['Not recommended if you are allergic to bee products.', 'Never give honey to a child under 1 year: there is a risk of botulism.', 'With diabetes, only under a doctor’s supervision.', 'Pregnant and breastfeeding women should eat only honey that has been tested.'],
+    },
+    tozcuq: {
+      title: 'Bee pollen, 100 g: price and how to take it', name: 'Bee pollen', size: '100 g', short: 'The colourful grains bees carry home on their legs. Rich in protein.',
+      description: 'Bee pollen, 100 g, {tozcuq}. Gathered by bees from flowers, rich in protein and vitamins. What is in it and how to take it.',
+      about: ['Bees collect pollen from flowers, mix it with a little honey and carry it back to the hive.', 'The small grains are packed with nutrients, which is why people add them to their food.'],
+      inside: [['Protein', '20–35%'], ['Carbohydrates', '30–55%'], ['Fats and fatty acids', '1–10%'], ['Amino acids', 'more than 20'], ['Vitamins', 'B1, B2, B3, B5, B6, B12, C, D, E, A'], ['Minerals', 'iron, zinc, calcium, magnesium, phosphorus, potassium, selenium'], ['Also', 'enzymes, antioxidants, flavonoids']],
+      good: [['Immunity', 'Supports the body’s resistance.'], ['Energy', 'People take it when body or mind is tired.'], ['Digestion', 'Helps to keep digestion regular.'], ['Iron', 'The iron in it supports the making of blood.'], ['Calm', 'May help with tension and poor sleep.'], ['Skin and hair', 'Supports the skin’s elasticity.']],
+      take: [['Adults', '1–2 teaspoons a day (about 5–10 g), in the morning on an empty stomach.'], ['Children over 3', 'Half a teaspoon a day. Start with a little.'], ['With what', 'Mixed into water, honey, yoghurt or lukewarm milk.'], ['For how long', '30–40 days, then a 10-day break. After the break you can repeat.']],
+      care: ['Do not take it if you are allergic to pollen.', 'It may cause a reaction in people with asthma or sensitivity to bee products.', 'Pregnant and breastfeeding women should ask their doctor.', 'People with diabetes or on insulin should be careful.'],
+    },
+    petek: {
+      title: 'Comb honey, 1 kg: price and how to eat it', name: 'Comb honey', size: '1 kg', short: 'Unstrained honey in the bees’ own wax. Cut a piece and chew it slowly.',
+      description: 'Comb honey, 1 kg, {petek}. Unstrained natural honey in the bees’ own wax. What is in it, what it is good for and how to eat it.',
+      about: ['Comb honey is honey the bees have made in the wax cells of the comb. They store nectar in the cells, let it ripen and close the top with wax.', 'In the season the beekeeper puts frames into the hive and the bees fill them. We take the comb out whole, wax and all.'],
+      inside: [['Natural honey', 'fructose, glucose, water, enzymes'], ['Beeswax', 'the walls of the comb'], ['Vitamins', 'B1, B2, B6, C, PP'], ['Minerals', 'potassium, magnesium, iron, zinc, phosphorus'], ['Enzymes', 'amylase, invertase, diastase'], ['Also', 'antioxidants, essential oils, trace elements']],
+      good: [['Immunity', 'Supports the body’s resistance.'], ['Throat', 'People chew it for a cold or a cough.'], ['Teeth and gums', 'Chewing helps to clean the mouth.'], ['Digestion', 'Supports the stomach and the gut.'], ['Energy', 'Helps to ease tiredness.'], ['Local flowers', 'May help to ease seasonal sensitivity.']],
+      take: [['Adults', '1–2 teaspoons a day (about 10–20 g).'], ['Children over 3', '1 teaspoon a day.'], ['How', 'Chew for 5–10 minutes. You can throw the wax away; swallowing a little does no harm.'], ['When', 'In the morning on an empty stomach, or an hour after a meal.']],
+      care: ['Not recommended if you are allergic to bee products.', 'Never give honey to a child under 1 year.', 'If you have diabetes, talk to your doctor first.', 'Pregnant and breastfeeding women should eat only comb honey prepared in clean conditions.'],
+    },
+    zabrus: {
+      title: 'Zabrus (honey cappings): what it is and price', name: 'Zabrus', full: 'Zabrus, the seal of honey', size: '250 g', short: 'The wax seal bees put on a full cell. You chew it like gum.',
+      description: 'Zabrus (honey cappings), 250 g, {zabrus}. The wax caps of the comb: wax, propolis and a little honey. What is in it and how to chew it.',
+      about: ['Bees close every cell that is full of honey with a wax cap. Before the honey is strained we cut these caps off: that is zabrus.', 'It holds wax, propolis, a little honey and enzymes.'],
+      inside: [['Base', 'natural beeswax'], ['Propolis', 'bee glue'], ['Honey', 'a little'], ['Enzymes', 'amylase, diastase'], ['Vitamins', 'mostly group B'], ['Minerals', 'iron, zinc, magnesium'], ['Also', 'antioxidants']],
+      good: [['Immunity', 'Supports the body’s defences.'], ['Nose and throat', 'People chew it for a runny nose or a sore throat.'], ['Mouth and teeth', 'Chewing is good for the gums.'], ['Digestion', 'Supports the flora of stomach and gut.'], ['Seasonal sensitivity', 'May ease a runny nose.'], ['Energy', 'Helps to ease tiredness.']],
+      take: [['Adults', '2–3 times a day, 1 teaspoon each time (about 5 g).'], ['How', 'Chew for at least 10–15 minutes.'], ['Children over 3', 'A little, supervised and on a doctor’s advice.'], ['For how long', '7–10 days, then take a break.']],
+      care: ['Not recommended if you are allergic to bee products.', 'Pregnant and breastfeeding women should take it only after talking to a doctor.', 'Not for children under 3.'],
+    },
+    perqa: {
+      title: 'Bee bread (perga): price and how to take it', name: 'Perga', full: 'Perga, bee bread', size: '100 g', short: 'Pollen ripened with honey in the comb. It is what bees live on.',
+      description: 'Perga (bee bread), 100 g, {perqa}. Pollen that bees ripen in the comb with honey and enzymes. What is in it and how to take it.',
+      about: ['Perga is pollen that the bees have ripened in the cells of the comb with honey and enzymes.', 'It is their main food, and that is why it is called bee bread.'],
+      inside: [['Vitamins', 'A, B1, B2, B3, B5, B6, B12, C, D, E, K'], ['Minerals', 'calcium, potassium, magnesium, iron, zinc, phosphorus, selenium'], ['Amino acids', 'more than 20, including essential ones'], ['Natural sugars', 'fructose, glucose'], ['Also', 'protein, carbohydrates, enzymes, coenzymes, antioxidants']],
+      good: [['Immunity', 'Supports the body’s resistance.'], ['Memory', 'People take it during mental work and tiredness.'], ['Heart and vessels', 'Supports circulation.'], ['Metabolism', 'Supports the metabolism.'], ['Bones and joints', 'Contains calcium and phosphorus.'], ['Skin, hair, nails', 'Supports the renewal of the skin.'], ['Hormonal balance', 'Men and women take it for this too.'], ['Calm', 'Helps to ease tension.']],
+      take: [['Adults', '1–2 teaspoons a day (about 5–10 g), on an empty stomach or 30 minutes before a meal.'], ['How', 'Let it melt in your mouth so that it is absorbed well.'], ['Children over 3', 'Half a teaspoon a day, with a parent watching.'], ['For how long', '1–3 months, then a break.']],
+      care: ['Do not take it if you are allergic to bee products.', 'If it is your first time, try a small amount.'],
+    },
+  },
+
+  learn: {
+    healthbenefits: { title: 'Benefits of honey and how much a day', description: 'What is in honey and what it is good for, how much adults and children can eat a day and who should be careful. Short, clear answers.', menu: 'Benefits', t: 'What honey is good for', lead: 'Honey holds vitamins, minerals and antioxidants. That is why people keep it at home both for the table and for their health.', points: ['Honey supports the immune system and helps when you have a cold.', 'It is rich in natural antioxidants, which protect cells from damage.', 'It has antibacterial properties and helps wounds to heal.', 'It gives energy and eases tiredness.', 'It is also known for natural antibiotic properties against infection.'] },
+    honeyhistory: { title: 'The history of honey, from ancient Egypt to today', description: 'People have used honey for more than 3,000 years. Egyptians used it in mummification, the Greeks called it the food of the gods. A short history.', menu: 'History', t: 'The history of honey', lead: 'The story of honey reaches back to ancient Egypt. Archaeologists have found that people have used it for more than 3,000 years.', points: ['Honey goes back to ancient times, as far as the civilisation of Egypt.', 'Archaeological finds show it has been in use for more than 3,000 years.', 'In ancient Egypt honey was also used in mummification.', 'In Greek mythology honey was the food of the gods.'] },
+    naturehoney: { title: 'How honey is made and why it keeps', description: 'From nectar to jar in four steps: how bees turn nectar into honey in the comb, how they seal the cells and why honey keeps for so long.', menu: 'How it is made', t: 'How honey is made', lead: 'A bee takes nectar from a flower and turns it into honey in the comb. No chemicals and no additives come into it.', points: ['It all begins with the nectar bees gather from flowers.', 'The bees ferment the nectar and turn it into honey.', 'No chemicals and no additives are used on the way.', 'Honey preserves itself, so it keeps for a long time.'] },
+    honeyfood: { title: 'What to eat honey with: honey as food', description: 'Honey with lemon, ginger, milk, yoghurt or herbal tea: how much a day and why you should not stir it into boiling water.', menu: 'On the table', t: 'Honey as food', lead: 'Since ancient times people have eaten honey and used it as medicine. It gives quick energy and is also known as a natural antibiotic.', points: ['Since ancient times honey has been both food and medicine.', 'Its natural sugars give quick energy.', 'It is also known for natural antibiotic properties against infection.', 'Today it replaces sugar in desserts and drinks.'] },
+  },
+  learnUi: { title: 'About honey: benefits, history, how it is made', description: 'What honey is good for and how much a day, how bees make it, its history and what to eat it with. Four short reads from the BalBee apiary.', points: 'In short', other: 'Other topics', shop: 'See the products' },
+
+  gallery: {
+    title: 'Apiary and honey photos, Garayazi forest', description: 'Our own photos from the BalBee apiary: hives in the Garayazi forest, frames sealed with wax, and jars of honey, perga and bee pollen.', h1: 'Gallery', lead: 'Photos from our apiary, the forest and our jars.',
+    alts: ['BalBee jars: honey in the middle, perga and pollen on the sides', 'The apiary: colourful hives in a row on the grass', 'A beekeeper holding a frame covered with bees', 'Three frames of honey sealed with wax', 'A biscuit with honey held up in front of the hives', 'BalBee jars and a box of comb honey', 'A bee on a branch with hives behind it', 'A stack of BalBee jars and a box of pollen', 'BalBee products in front of black bags'],
+  },
+
+  blog: {
+    title: 'Journal about honey and beekeeping', description: 'How to tell real honey, what sets perga apart from bee pollen and how to eat honey every day: clear posts about honey.', h1: 'Journal', lead: 'Posts about honey and beekeeping.', by: 'By', min: 'min read', other: 'Other posts', sources: 'Sources',
+    posts: { honey: {
+      t: 'Natural honey: what it is good for and how to use it', title: 'Natural honey: benefits and everyday use', min: 1, author: 'Zaur Sultanov',
+      excerpt: 'People have eaten honey for thousands of years. This post is about what it is good for, its kinds and what to eat it with.',
+      body: ['Honey is one of nature’s most precious gifts. Its antioxidants, vitamins and minerals strengthen the body and support the immune system. People love it for more than its sweetness: they also use it to soothe a sore throat and to dress a wound.', 'There are many kinds of natural honey: flower honey, forest honey, mountain honey. Each has its own taste and its own benefits. Day to day you can stir honey into tea or yoghurt and eat it with other natural foods.', 'One thing to remember: never give honey to a child under 1 year. When you buy honey, make sure it is natural, because fake honey can harm your health.', 'Honey tastes good and does you good. Find a place for it on your table every day.'],
+    }, real: {
+      t: 'How to tell real honey?', title: 'How to tell real honey: what the standard says', min: 3,
+      excerpt: 'Home tests do not separate real honey from fake. What the international standard asks for, how common fake honey is and what to ask the seller.',
+      lead: 'You cannot tell real honey by its colour, by crystals or by the way it melts in water. Only a laboratory gives a sure answer. What a buyer can do is ask where the honey comes from, which plants it was gathered from and what has been added to it.',
+      parts: [
+        { h: 'What does real honey mean?', p: ['Codex Alimentarius is the international food standard. It describes honey as a natural sweet substance that bees make from the nectar or the sap of plants, then store and ripen in the comb. No food ingredient and no additive may be added to anything sold as honey. It must not be heated so much that its composition changes.'],
+          norms: { title: 'Codex limits for blossom honey', list: [['Water', 'at most 20%, heather honey 23%'], ['Fructose and glucose together', 'at least 60 g in 100 g'], ['Sucrose', 'at most 5 g in 100 g, white acacia honey 10 g']] } },
+        { h: 'How common is fake honey?', stat: { n: '46%', t: 'of the consignments tested were suspicious: 147 of 320', a: 'suspicious', b: 'not suspicious' }, p: ['Between November 2021 and February 2022, 18 European countries tested honey imported from 20 countries. In almost half of the samples there was a suspicion of added sugar.', '“Suspicious” does not yet mean proven fake. The European Commission’s research centre writes that every suspicion has to be followed up.'] },
+        { h: 'Can you test honey at home?', p: ['Dropping honey into water, rubbing it on paper or holding a match to it are popular tests, but don’t rely on them. The same centre says that a simple test is not enough to detect adulteration: some syrups are made to imitate honey.'] },
+        { h: 'Is crystallised honey fake?', p: ['No. According to the Codex standard honey can be fluid, thick, or partly to entirely crystallised. Its colour runs from nearly colourless to dark brown. Neither crystals nor colour show that a honey is fake.'] },
+        { h: 'What should you ask when you buy honey?', list: ['Where is the honey from, and which plants did the bees visit?', 'Has sugar, syrup or anything else been added?', 'Was it heated when it was strained?', 'Who gathered it, and can you talk to them?'], p: ['Our own answer: experienced beekeepers gather our honey, we strain it without heating and add nothing. Which plants each honey comes from is written on [its product page](products). Ask [us directly](contact) about the rest.'] },
+        { h: 'Can children have honey?', p: ['A child under 1 year must not have any honey, however real it is. The British health service (NHS) explains this by the risk of infant botulism. The daily amount for adults is in [a separate read](learn:healthbenefits).'] },
+      ],
+      sources: [['Codex Alimentarius, honey standard CODEX STAN 12-1981 (2001 revision)', 'https://www.ihc-platform.net/codex2001.pdf'], ['European Commission, JRC: “Food fraud: How genuine is your honey?”, 23 March 2023', 'https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/food-fraud-how-genuine-your-honey-2023-03-23_en'], ['NHS: foods to avoid giving babies and young children, 18 February 2026', 'https://www.nhs.uk/conditions/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/']],
+    }, trio: {
+      t: 'Perga, bee pollen and zabrus: what is the difference?', title: 'Bee bread, bee pollen and zabrus: the difference', min: 2,
+      excerpt: 'All three come from the hive, but one is pollen, one is the same pollen ripened with honey and one is the wax seal of the honey. See them side by side.',
+      lead: 'Bee pollen is what bees gather from flowers and carry to the hive. Perga, or bee bread, is the same pollen after it has ripened in the comb with honey and enzymes. Zabrus is not pollen at all: it is the wax cap on a cell full of honey.',
+      table: { title: 'Side by side', head: ['tozcuq', 'perqa', 'zabrus'], rows: [
+        ['What it is', 'Pollen gathered from flowers', 'Pollen ripened with honey in the comb', 'The wax cap of a cell full of honey'],
+        ['What is in it', 'Protein (20–35%), carbohydrates, vitamins, minerals', 'Vitamins, minerals, more than 20 amino acids', 'Wax, propolis, a little honey, enzymes'],
+        ['How to take it', 'Mixed into water, honey, yoghurt or lukewarm milk', 'Let it melt in your mouth', 'Chew for at least 10–15 minutes'],
+        ['Amount for adults', '1–2 teaspoons a day', '1–2 teaspoons a day', '1 teaspoon, 2–3 times a day'],
+        ['For how long', '30–40 days, then a 10-day break', '1–3 months, then a break', '7–10 days, then a break'],
+        ['Price', '100 g, {tozcuq}', '100 g, {perqa}', '250 g, {zabrus}'],
+      ] },
+      parts: [
+        { h: 'What is bee pollen?', p: ['Bees collect pollen from flowers, mix it with a little honey and carry it home on their legs. It comes in small grains of many colours. People usually take [bee pollen](product:tozcuq) in the morning on an empty stomach, in water, honey or yoghurt.'] },
+        { h: 'Why is perga called bee bread?', p: ['Bees store pollen in the cells of the comb and let it ripen there with honey and enzymes. The result is their main food, and that is why [perga](product:perqa) is also called bee bread.'] },
+        { h: 'Where does zabrus come from?', p: ['Bees close every full cell with wax. Before we strain the honey we cut these caps off: that is [zabrus](product:zabrus). You don’t swallow it, you chew it like gum.'] },
+        { h: 'Which one should I choose?', p: ['If you like to mix it into food, take bee pollen. If you would rather take it on its own, perga. If you enjoy chewing, zabrus. If you can’t decide, [write to us](contact) and we’ll choose together.'] },
+        { h: 'Who should be careful?', p: ['People allergic to bee products or pollen should not take any of these. Pregnant and breastfeeding women and people with diabetes or asthma should talk to a doctor first. Zabrus is not for children under 3. All of this is food, not medicine.'] },
+      ],
+    } },
+  },
+
+  // Questions and answers. The answers are put together from the texts above.
+  faq: {
+    ask: 'If your answer is not here, write to us.',
+    products: { h: 'What people ask when they buy honey', list: [
+      ['How much is 1 kg of natural honey?', 'At BalBee 1 kg of [forest and meadow honey](product:mese-cemen) is {mese-cemen}, 1 kg of [mountain honey](product:dag) {dag} and 1 kg of [comb honey](product:petek) {petek}.'],
+      ['How do I order?', 'Press “Order” next to the product and WhatsApp opens with the message ready. We usually reply within a few minutes.'],
+      ['Do you add sugar or anything else to your honey?', 'No. We strain it without heating and add nothing. [How to tell real honey?](post:real)'],
+      ['Are perga and bee pollen the same thing?', 'No. Bees bring pollen from flowers; perga is the same pollen ripened with honey in the comb. [Compare them in a table](post:trio).'],
+      ['Who should not have bee products?', 'They are not recommended if you are allergic to bee products. Never give honey to a child under 1 year. If you have diabetes, talk to your doctor first.'],
+    ] },
+    items: {
+      'mese-cemen': { h: 'Questions about forest and meadow honey', list: [
+        ['What is multifloral honey?', 'Honey gathered from many flowers, not from one plant. Ours holds nectar of acacia, tamarisk, clover, sage, chamomile and other plants.'],
+        ['When is it gathered?', 'Mostly in spring and summer, in the woods of the Garayazi State Reserve along the Kura.'],
+        ['How much can I eat a day?', 'Adults 1–2 tablespoons, children over 3 one teaspoon.'],
+        ['How is it different from mountain honey?', 'Forest and meadow honey comes from the flowers along the Kura. [Mountain honey](product:dag) comes from high mountain areas and is dark, with a strong aroma.'],
+      ] },
+      dag: { h: 'Questions about mountain honey', list: [
+        ['What does mountain honey look like?', 'Its colour runs from yellowish brown to dark brown. The aroma is strong and very much its own.'],
+        ['Which flowers does it come from?', 'Linden, rosehip, blackberry, thyme, mountain mint, oregano and other mountain plants.'],
+        ['Can I put mountain honey in tea?', 'Yes, but let the tea cool until it is warm. In boiling water honey loses its enzymes.'],
+        ['How much is 1 kg of mountain honey?', '{dag}. Write to us on WhatsApp to order.'],
+      ] },
+      tozcuq: { h: 'Questions about bee pollen', list: [
+        ['What is bee pollen?', 'Pollen that bees gather from flowers, mix with a little honey and carry back to the hive. Protein makes up 20–35% of it.'],
+        ['How do you take bee pollen?', 'Adults take 1–2 teaspoons a day, in the morning on an empty stomach. You can mix it into water, honey, yoghurt or lukewarm milk.'],
+        ['For how many days?', '30–40 days, then a 10-day break. After the break you can repeat.'],
+        ['How is it different from bee bread?', '[Perga, or bee bread,](product:perqa) is the same pollen ripened in the comb with honey and enzymes. [Compare all three in a table](post:trio).'],
+      ] },
+      petek: { h: 'Questions about comb honey', list: [
+        ['How do you eat comb honey?', 'Cut a piece and chew it for 5–10 minutes. You can throw the wax away afterwards.'],
+        ['Can you swallow the wax?', 'Swallowing a little does no harm.'],
+        ['How is it different from strained honey?', 'It is not strained: the honey stays in the bees’ own wax cells. We take the comb out whole, wax and all.'],
+        ['How much is 1 kg of comb honey?', '{petek}. Write to us on WhatsApp to order.'],
+      ] },
+      zabrus: { h: 'Questions about zabrus', list: [
+        ['What is zabrus?', 'The wax cap bees put on a cell full of honey. It is cut off before the honey is strained. It holds wax, propolis, a little honey and enzymes.'],
+        ['How do you chew it?', '1 teaspoon 2–3 times a day, for at least 10–15 minutes each time. Take a break after 7–10 days.'],
+        ['Can children have it?', 'Not under 3. Older children only a little, supervised and on a doctor’s advice.'],
+        ['How much is 250 g of zabrus?', '{zabrus}. There is a separate post [comparing it with perga and bee pollen](post:trio).'],
+      ] },
+      perqa: { h: 'Questions about perga', list: [
+        ['What is perga (bee bread)?', 'Pollen that bees have ripened in the cells of the comb with honey and enzymes. It is their main food, hence the name bee bread.'],
+        ['How do you take perga?', 'Adults take 1–2 teaspoons a day, on an empty stomach or 30 minutes before a meal. Let it melt in your mouth.'],
+        ['For how long?', '1–3 months, then a break.'],
+        ['Bee bread or bee pollen: what is the difference?', 'Bees bring [pollen](product:tozcuq) from flowers; perga ripens in the comb with honey. [See the table](post:trio).'],
+      ] },
+    },
+    learn: {
+      healthbenefits: { h: 'Honey and health: short answers', list: [
+        ['How much honey can you eat a day?', 'Adults 1–2 tablespoons, children over 3 one teaspoon.'],
+        ['Can babies have honey?', 'Never give honey to a child under 1 year: there is a risk of botulism.'],
+        ['Who should not eat honey?', 'It is not recommended if you are allergic to bee products. If you have diabetes, talk to your doctor first.'],
+        ['Is honey a medicine?', 'No, honey is food. If you are ill, see a doctor.'],
+      ] },
+      naturehoney: { h: 'How honey is made: short answers', list: [
+        ['Why does honey keep so long?', 'It preserves itself. There is little water in it: the international standard allows blossom honey at most 20%.'],
+        ['What do bees seal the cells with?', 'With wax. The caps we cut off before straining are called [zabrus](product:zabrus).'],
+        ['Why don’t you heat your honey?', 'Too much heat destroys its enzymes, so we strain it unheated. At home, too, stir it into warm water, not boiling.'],
+        ['Is crystallised honey fake?', 'No, natural honey can crystallise too. [How to tell real honey?](post:real)'],
+      ] },
+      honeyfood: { h: 'Honey on the table: short answers', list: [
+        ['What goes well with honey?', 'Lemon, ginger, milk, yoghurt, herbal tea and cinnamon. [Comb honey](product:petek) is eaten on its own, chewed slowly.'],
+        ['Can you put honey in hot tea?', 'Let the tea cool until it is warm: in boiling water honey loses its enzymes.'],
+        ['Can honey replace sugar?', 'Yes, people use it that way in desserts and drinks. If you have diabetes, talk to your doctor first.'],
+      ] },
+    },
+  },
+
+  // Texts of the newer sections. The facts come from the texts above; nothing new is claimed.
+  more: {
+    compare: { title: 'Forest and meadow, or mountain?', where: 'Where from', plants: 'Its flowers', trait: 'What sets it apart',
+      'mese-cemen': { where: 'The woods of the Garayazi State Reserve along the Kura', trait: 'Gathered from many wildflowers, not from one plant' },
+      dag: { where: 'High mountain areas', trait: 'Dark in colour, strong in aroma' } },
+    daily: 'How much a day?',
+    dose: { title: 'How much honey a day?', items: [['Adults', '1–2 tablespoons'], ['Children over 3', '1 teaspoon'], ['Babies under 1', 'No honey']], note: 'For babies honey carries a risk of botulism. If you have diabetes, ask your doctor first.' },
+    tip: { title: 'Don’t stir honey into boiling water', text: 'The enzymes are lost. Warm water is enough.' },
+    age: { n: '3,000', t: 'years and more: that is how long people have used honey', d: 'In Egypt it was used in mummification, and the Greeks thought of it as the food of the gods.' },
+    pair: { title: 'Honey and', list: ['lemon', 'ginger', 'milk', 'yoghurt', 'herbal tea', 'cinnamon'], text: 'Keep the tea and the milk warm, not hot: in a boiling drink honey loses its enzymes.' },
+    flora: 'The flowers our bees visit',
+    visit: 'Where we are',
+    reads: 'Short reads about honey',
+    pick: { title: 'What would you like to order?', text: 'Choose a product and WhatsApp opens with the message ready. You can change it before you send it.' },
+    album: { apiary: 'The apiary', comb: 'The frame', jars: 'The jars', close: 'Up close', closeNote: 'These three films are stock footage. The photos on this page are our own.', follow: 'Follow us on Instagram' },
+  },
+
+  contact: { title: 'Contact and orders: BalBee, Aghstafa', description: 'Order honey from BalBee: WhatsApp and phone +994 50 300 74 30. Garayazi forest, Aghstafa district, Azerbaijan. We usually reply within a few minutes.', h1: 'Write to us', lead: 'WhatsApp is the quickest way to order or ask a question. We’ll help you choose the right product.', phone: 'Phone', address: 'Address', social: 'Social media',
+    how: { title: 'How do I order?', steps: [['Choose a product', 'The price and the size are written next to it.'], ['Send the message', 'WhatsApp opens with the text ready. Change it if you like.'], ['Read our reply', 'We usually write back within a few minutes and settle the rest in the chat.']] } },
+  lost: { title: 'Page not found', h1: 'This cell is empty', text: 'The page you were looking for has moved or never existed.', back: 'Back to the home page' },
+};

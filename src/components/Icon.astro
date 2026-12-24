@@ -1,0 +1,20 @@
+---
+// One set: Phosphor, duotone (MIT). Its pale layer is filled with honey. The bee-keeping signs Phosphor lacks
+// (jar, comb, bee) are drawn here on the same grid, 256 units with a 16 unit line.
+const files = import.meta.glob('/node_modules/@phosphor-icons/core/assets/{duotone,bold}/{lightning,shield-check,bandaids,bowl-food,drop,phone,map-pin,clock,instagram-logo,facebook-logo,whatsapp-logo,leaf,plant,book-open,flower,scroll,arrow-right,arrow-up-right,pause,play,x,caret-left,caret-right,hand-heart,seal-check,globe-simple,caret-down,check,thermometer,heart,moon,brain,smiley,tooth,wind,bone,scales,arrows-clockwise,warning-circle}{-duotone,-bold}.svg', { query: '?raw', import: 'default', eager: true });
+const NAME = { globe: 'globe-simple', cold: 'thermometer', change: 'arrows-clockwise', care: 'warning-circle', down: 'caret-down', energy: 'lightning', shield: 'shield-check', wound: 'bandaids', belly: 'bowl-food', skin: 'drop', instagram: 'instagram-logo', facebook: 'facebook-logo', whatsapp: 'whatsapp-logo', pin: 'map-pin', arrow: 'arrow-right', out: 'arrow-up-right', prev: 'caret-left', next: 'caret-right', close: 'x', healthbenefits: 'plant', honeyhistory: 'scroll', honeyfood: 'bowl-food', naturehoney: 'flower' };
+const BOLD = ['down', 'check', 'arrow', 'out', 'prev', 'next', 'close'];
+const OWN = {
+  jar: '<path d="M64 88h128a16 16 0 0 1 12 14v100a22 22 0 0 1-22 22H74a22 22 0 0 1-22-22V102a16 16 0 0 1 12-14Z" fill="var(--icon-fill)"/><path d="M72 40h112a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H72a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8ZM76 80c-2 12-24 14-24 34v88a22 22 0 0 0 22 22h108a22 22 0 0 0 22-22v-88c0-20-22-22-24-34M52 132c26 14 50-12 76 0s50 12 76 0" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>',
+  comb: '<path d="M128 24l44 25v51l-44 25-44-25V49Z" fill="var(--icon-fill)"/><path d="M128 24l44 25v51l-44 25-44-25V49ZM84 100l44 25v51l-44 25-44-25v-51ZM172 100l44 25v51l-44 25-44-25v-51Z" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/>',
+};
+const { name, class: cls = '' } = Astro.props;
+let body = OWN[name];
+if (!body) {
+  const set = BOLD.includes(name) ? 'bold' : 'duotone';
+  const raw = files[`/node_modules/@phosphor-icons/core/assets/${set}/${NAME[name] ?? name}-${set}.svg`];
+  if (!raw) throw new Error(`No icon: ${name}`);
+  body = raw.replace(/^.*?<svg[^>]*>/s, '').replace('</svg>', '').replace(/ opacity="0\.2"/g, ' fill="var(--icon-fill)"');
+}
+---
+<svg class:list={['icon', cls]} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" set:html={body} />

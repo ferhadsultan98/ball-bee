@@ -1,0 +1,7 @@
+---
+// The film a page opens with. Its first picture is what the visitor sees first, so it comes in the
+// size made for the screen: upright for a phone, wide for the rest.
+const { film, wide, still } = Astro.props;
+const small = still ?? wide.replace('-w.webp', '-t.webp');
+---
+<video data-film={film} data-still={still} data-wide={wide} data-upright={small} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><script is:inline>(function (v) { v.poster = matchMedia('(max-width: 48rem)').matches ? v.dataset.upright : v.dataset.wide; })(document.currentScript.previousElementSibling);</script><noscript><img src={wide} alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /></noscript>

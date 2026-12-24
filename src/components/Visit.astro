@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+import { MAP, copy, url } from '../content/index.js';
+const { lang } = Astro.props;
+const c = copy[lang];
+---
+<section class="visit">
+  <img src="/media/photo/g5.webp" width="720" height="1280" alt={c.gallery.alts[4]} loading="lazy" />
+  <div><h2 class="h3">{c.more.visit}</h2><p class="visit__at head-font">{c.place.address}</p>
+    <p class="visit__go"><a class="btn btn--ink" href={MAP} target="_blank" rel="noopener"><Icon name="pin" />{c.place.map}</a><a class="btn" href={url(lang, 'contact')}>{c.nav.contact}</a></p></div>
+</section>

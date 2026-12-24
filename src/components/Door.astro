@@ -1,0 +1,11 @@
+---
+// A way to another page: a film in a window, its name on it.
+import Icon from './Icon.astro';
+const { film, title, text, href, class: cls, h = 'h2' } = Astro.props;
+const H = h;
+---
+<a class:list={['door', cls]} href={href} data-door>
+  <video data-film={film} data-poster={`/media/film/${film}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <span class="door__text"><H class="door__title head-font">{title}</H>{text && <span>{text}</span>}</span>
+  <span class="door__go"><Icon name="arrow" /></span>
+</a>

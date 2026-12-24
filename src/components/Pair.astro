@@ -1,0 +1,9 @@
+---
+import { copy } from '../content/index.js';
+const { lang } = Astro.props;
+const t = copy[lang].more.pair;
+---
+<section class="pair">
+  <div class="pair__film"><video data-film={'plate'} data-auto data-poster={`/media/film/${'plate'}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="pair__text"><h2 class="head-font">{t.title}</h2><ul class="head-font">{t.list.map((x) => <li>{x}</li>)}</ul><p>{t.text}</p></div>
+</section>

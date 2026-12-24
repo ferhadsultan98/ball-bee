@@ -1,0 +1,86 @@
+---
+import '../styles/base.css';
+import '../styles/shell.css';
+import '../styles/page.css';
+import '../styles/more.css';
+import '../styles/answers.css';
+import { LANGS, copy } from '../content/index.js';
+import { org, pageLd, website } from '../data/ld.js';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Opening from '../components/Opening.astro';
+import Sprite from '../components/Sprite.astro';
+// path: this page in each language; here: which menu entry is current; image: share picture;
+// kind, trail, data: what search engines are told about the page (data/ld.js); order: the message behind the header's
+// order button; date: when a post came out; opening: the page starts with the drawn logo.
+const { lang, title, description, path, here = '', image = '/og/home.jpg', data = [], kind, trail = [], order, date, opening = false, hidden = false, type = 'website' } = Astro.props;
+const t = copy[lang];
+const at = (p) => new URL(p, Astro.site).href;
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org(lang), website(lang), ...(hidden ? [] : pageLd({ lang, type: kind, path: path[lang], title, description, image, trail: trail.length ? [[t.nav.home, `/${lang}`], ...trail] : [] })), ...data] }).replace(/</g, '\\u003c');
+const fonts = lang === 'ru' ? ['head-latin', 'text-latin', 'head-cyrillic', 'text-cyrillic'] : lang === 'az' ? ['head-latin', 'text-latin', 'head-latin-ext', 'text-latin-ext'] : ['head-latin', 'text-latin'];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <style is:inline>@view-transition { navigation: auto; }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <link rel="canonical" href={at(path[lang])} />
+        {LANGS.map((l) => <link rel="alternate" hreflang={l} href={at(path[l])} />)}
+        <link rel="alternate" hreflang="x-default" href={at(path.az)} />
+        <meta property="og:type" content={type} />
+        <meta property="og:site_name" content="BalBee" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={at(path[lang])} />
+        <meta property="og:locale" content={t.locale} />
+        <meta property="og:image" content={at(image)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={copy[l].locale} />)}
+        {date && <meta property="article:published_time" content={date} />}
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
+    <meta name="theme-color" content="#fff8e1" />
+    {fonts.map((f) => <link rel="preload" href={`/fonts/commissioner-${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
+    <slot name="head" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script is:inline type="application/ld+json" set:html={ld} />
+    <script is:inline define:vars={{ opening }}>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var gl = false;
+        try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+        if (location.search.indexOf('nogl') > 0) gl = false;
+        d.classList.add(gl ? 'has-gl' : 'no-gl');
+        if (calm) d.classList.add('is-calm');
+        var nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+        var own = false;
+        try { own = new URL(document.referrer).origin === location.origin; } catch (e) {}
+        if (opening && !calm && !location.hash && nav !== 'back_forward' && (nav === 'reload' || !own)) d.classList.add('is-opening');
+        // If the scripts never arrive, the page opens as plain text and pictures.
+        window.openGuard = setTimeout(function () { d.classList.remove('is-opening', 'js', 'has-gl'); d.classList.add('no-gl'); }, 7000);
+      })();
+    </script>
+  </head>
+  <body data-lang={lang}>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Sprite />
+    {opening && <Opening />}
+    <Header lang={lang} path={path} here={here} order={order} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer lang={lang} short={here === 'contact'} />
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>

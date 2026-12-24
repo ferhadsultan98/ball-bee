@@ -1,0 +1,16 @@
+# Netlify rules: the old site's behaviour, kept
+/  /en  302  Language=en
+/  /ru  302  Language=ru
+/  /az  302
+/products    /az/products     301
+/products/*  /az/products/:splat  301
+/about       /az/about        301
+/gallery     /az/gallery      301
+/blog        /az/blog         301
+/blog/*      /az/blog/:splat  301
+/contact     /az/contact      301
+/learn       /az/learn        301
+/learn/*     /az/learn/:splat 301
+
+# The address the topics had before the languages were added
+/details/*   /az/learn/:splat 301

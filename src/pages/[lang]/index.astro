@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Creed from '../../components/Creed.astro';
+import Shelf from '../../components/Shelf.astro';
+import Flow from '../../components/Flow.astro';
+import Door from '../../components/Door.astro';
+import Lead from '../../components/Lead.astro';
+import Notes from '../../components/Notes.astro';
+import Icon from '../../components/Icon.astro';
+import { LANGS, POSTS, copy, everywhere, url, wa } from '../../content/index.js';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const c = copy[lang];
+const t = c.home;
+---
+<Base lang={lang} title={t.title} description={t.description} path={everywhere()} here="home" opening>
+  <PageHero lang={lang} h1={t.h1} lead={t.lead} film="bee" home at="42% 72%">
+    <div class="hero__go" data-rise style="--d:380ms">
+      <a class="btn btn--ink" href={wa(c.hello)} target="_blank" rel="noopener"><Icon name="whatsapp" />{c.nav.order}</a>
+      <a class="btn" href={url(lang, 'products')}>{t.choose}</a>
+    </div>
+  </PageHero>
+  <Creed lang={lang} />
+  <section class="six">
+    <div class="six__head"><div><h2 class="h2" data-words>{t.shelf.title}</h2><p class="lead">{t.shelf.intro}</p></div><a class="link" href={url(lang, 'products')}>{t.shelf.all}<Icon name="arrow" /></a></div>
+    <Shelf lang={lang} />
+  </section>
+  <Flow lang={lang} />
+  <div class="doors doors--home">
+    <Door film="river" title={t.place.title} href={url(lang, 'about')} class="door--wide" />
+    <Door film="gold" title={t.good.title} href={url(lang, 'learn', 'healthbenefits')} />
+    <Door film="hive" title={t.learn.title} href={url(lang, 'learn')} />
+  </div>
+  <section class="journal wrap">
+    <div class="journal__head"><h2 class="h2" data-words>{t.journal.title}</h2><a class="link" href={url(lang, 'blog')}>{t.journal.all}<Icon name="arrow" /></a></div>
+    <Lead lang={lang} flip />
+  </section>
+  <Notes lang={lang} not={POSTS[0].key} />
+</Base>

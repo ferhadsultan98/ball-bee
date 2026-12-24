@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Top from '../../../components/Top.astro';
+import Door from '../../../components/Door.astro';
+import Icon from '../../../components/Icon.astro';
+import Say from '../../../components/Say.astro';
+import Age from '../../../components/Age.astro';
+import Dose from '../../../components/Dose.astro';
+import Flora from '../../../components/Flora.astro';
+import Pair from '../../../components/Pair.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import Talk from '../../../components/Talk.astro';
+import { FILM, LANGS, TOPICS, copy, everywhere, url } from '../../../content/index.js';
+import { faqLd, topicLd } from '../../../data/ld.js';
+export const getStaticPaths = () => LANGS.flatMap((lang) => TOPICS.map((topic) => ({ params: { lang, topic } })));
+const { lang, topic } = Astro.params;
+const c = copy[lang];
+const t = c.learn[topic];
+const faq = c.faq.learn[topic];
+const here = url(lang, 'learn', topic);
+const good = c.home.good;
+const path = c.home.path;
+const health = topic === 'healthbenefits';
+const side = { healthbenefits: 'sieve', honeyhistory: 'bees', naturehoney: 'gold', honeyfood: 'jar' }[topic];
+---
+<Base lang={lang} title={`${t.title} | BalBee`} description={t.description} path={everywhere('learn', topic)} here="learn" type="article" image={`/og/${topic}.jpg`} trail={[[c.nav.learn, url(lang, 'learn')], [t.t, here]]} data={[topicLd(lang, topic), ...(faq ? [faqLd(here, faq)] : [])]}>
+  <Top lang={lang} h1={t.t} lead={t.lead} film={FILM[topic]}><Crumbs slot="above" lang={lang} up="learn" /></Top>
+
+  {health && (
+    <section class="good wrap">
+      <h2 class="h2" data-words>{good.title}</h2>
+      <div class="five" data-five>
+        <div class="five__film"><video data-film="gold" data-auto data-poster="/media/film/gold-w.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <ul>{good.items.map((g) => <li><Icon name={g.icon} /><h3 class="h3">{g.t}</h3><p>{g.d}</p></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  {topic === 'naturehoney' && (
+    <section class="chaps"><h2 class="h2 wrap" data-words>{path.title}</h2><p class="lead wrap">{path.intro}</p>
+      <ol>{path.steps.map((s, i) => <li><video data-film={['bee', 'bees', 'sieve', 'jar'][i]} data-auto data-poster={`/media/film/${['bee', 'bees', 'sieve', 'jar'][i]}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div><h3 class="head-font">{s.t}</h3><p>{s.d}</p></div></li>)}</ol>
+    </section>
+  )}
+
+  <section class="points wrap">
+    <div class="points__film"><video data-film={side} data-auto data-poster={`/media/film/${side}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="pool"><h2 class="h2">{c.learnUi.points}</h2></div></div>
+    <div class="points__text"><ul>{t.points.map((x) => <li class="head-font">{x}</li>)}</ul>{(health || topic === 'honeyfood') && <p class="points__note">{good.note}</p>}<a class="btn btn--honey" href={url(lang, 'products')}>{c.learnUi.shop}<Icon name="arrow" /></a></div>
+  </section>
+
+  {topic === 'honeyfood' && <Pair lang={lang} />}
+  {(health || topic === 'honeyfood') && <Dose lang={lang} />}
+  {topic === 'naturehoney' && <Flora lang={lang} />}
+  {topic === 'honeyhistory' && <><Age lang={lang} /><Say lang={lang} /></>}
+  {faq && <Talk lang={lang} faq={faq} photo={{ healthbenefits: 6, naturehoney: 4, honeyfood: 5 }[topic]} />}
+  <section class="more"><h2 class="h2 wrap">{c.learnUi.other}</h2><div class="doors doors--three">{TOPICS.filter((k) => k !== topic).map((k) => <Door film={FILM[k]} title={c.learn[k].t} href={url(lang, 'learn', k)} h="h3" />)}</div></section>
+</Base>

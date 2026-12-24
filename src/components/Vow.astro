@@ -1,0 +1,8 @@
+---
+// The opening of every page in small: a picture above, honey below, one word on it.
+const { word, text, film, photo, alt = '', deep = '42%' } = Astro.props;
+---
+<li class="vow" style={`--deep:${deep}`}>
+  {film ? <video data-film={film} data-auto data-poster={`/media/film/${film}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video> : <img src={photo.src} width={photo.w} height={photo.h} alt={alt} loading="lazy" />}
+  <div class="vow__pool pool"><h3 class="head-font">{word}</h3><p>{text}</p></div>
+</li>

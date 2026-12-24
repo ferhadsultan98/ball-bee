@@ -1,0 +1,11 @@
+---
+import { copy } from '../content/index.js';
+const { lang } = Astro.props;
+const c = copy[lang];
+---
+<section class="say" data-say>
+  <video data-film="river" data-auto data-poster="/media/film/river-w.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <h2 class="sr">{c.home.quotes.title}</h2>
+  <div class="say__all" aria-live="polite">{c.quotes.map((q) => <blockquote class="head-font">{lang === 'en' ? `“${q.q}”` : `«${q.q}»`}<footer>{q.who}, {q.role}</footer></blockquote>)}</div>
+  <div class="say__names">{c.quotes.map((q) => <button type="button">{q.who}</button>)}</div>
+</section>

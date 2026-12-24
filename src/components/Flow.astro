@@ -1,0 +1,14 @@
+---
+// From flower to jar: one thread of honey runs through four round windows.
+import { copy } from '../content/index.js';
+const { lang } = Astro.props;
+const t = copy[lang].home.path;
+const films = ['bee', 'hive', 'sieve', 'jar'];
+---
+<section class="flow">
+  <div class="flow__head"><h2 class="h2" data-words>{t.title}</h2><p class="lead">{t.intro}</p></div>
+  <div class="flow__line" data-pour>
+    <svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 22C60 22 90 38 150 38S330 64 450 64 610 42 750 42 930 60 1050 60 1160 78 1220 78" /></svg>
+    <ol>{t.steps.map((s, i) => <li><span class="flow__film"><video data-film={films[i]} data-auto data-poster={`/media/film/${films[i]}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-small></video></span><h3 class="h3">{s.t}</h3><p>{s.d}</p></li>)}</ol>
+  </div>
+</section>

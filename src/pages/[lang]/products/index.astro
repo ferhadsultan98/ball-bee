@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import sizes from '../../../data/photos.json';
+import Art from '../../../components/Art.astro';
+import Compare from '../../../components/Compare.astro';
+import Daily from '../../../components/Daily.astro';
+import Icon from '../../../components/Icon.astro';
+import Talk from '../../../components/Talk.astro';
+import { LANGS, PRODUCTS, UPDATED, copy, day, everywhere, product, url, wa } from '../../../content/index.js';
+import { faqLd, shelfLd } from '../../../data/ld.js';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const c = copy[lang];
+const t = c.products;
+const list = PRODUCTS.map((p) => product(lang, p));
+---
+<Base lang={lang} title={`${t.title} | BalBee`} description={t.description} path={everywhere('products')} here="products" kind="CollectionPage" image="/og/products.jpg" trail={[[c.nav.products, url(lang, 'products')]]} data={[shelfLd(lang), faqLd(url(lang, 'products'), c.faq.products)]}>
+  <PageHero lang={lang} h1={t.h1} lead={t.lead} still="/media/photo/bg-light.webp" class="hero--row">
+    <div slot="stage" class="row" aria-hidden="true">{['comb', 'jar-forest', 'jar-mountain', 'pollen'].map((n) => <img class={`row__${n}`} src={`/media/photo/${n}.webp`} width={sizes[n][0]} height={sizes[n][1]} alt="" fetchpriority="high" />)}</div>
+  </PageHero>
+  <ul class="wares wrap">{list.map((p, i) => (
+    <li>
+      <a class="wares__art" href={url(lang, 'products', p.slug)} tabindex="-1" aria-hidden="true"><Art item={p} eager={i < 2} /></a>
+      <div class="wares__row"><h2 class="wares__name"><a href={url(lang, 'products', p.slug)}>{p.full ?? p.name}</a></h2><p class="price wares__price">{p.price} ₼<small>{p.size}</small></p></div>
+      <p>{p.short}</p>
+      <a class="btn btn--honey btn--small" href={wa(c.orderText(p))} target="_blank" rel="noopener" aria-label={`${c.nav.order}: ${p.name}`}><Icon name="whatsapp" />{c.nav.order}</a>
+    </li>
+  ))}</ul>
+  <p class="wares__day wrap">{t.updated} <time datetime={UPDATED}>{day(lang, UPDATED)}</time></p>
+  <Compare lang={lang} />
+  <Daily lang={lang} />
+  <Talk lang={lang} faq={c.faq.products} photo={8} />
+  <section class="ask">
+    <video data-film="plate" data-auto data-poster="/media/film/plate-w.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="pool"><p class="h2 head-font">{t.how}</p><a class="btn btn--ink" href={wa(c.hello)} target="_blank" rel="noopener"><Icon name="whatsapp" />{c.ui.write}</a><p class="ask__note">{t.note}</p></div>
+  </section>
+</Base>

@@ -1,0 +1,7 @@
+---
+// Where the page stands: the pages above it, each a link.
+import { copy, url } from '../content/index.js';
+const { lang, up } = Astro.props;
+const t = copy[lang].nav;
+---
+<nav class="crumbs" aria-label={t.crumbs}><ol><li><a href={url(lang)}>{t.home}</a></li><li><a href={url(lang, up)}>{t[up]}</a></li></ol></nav>

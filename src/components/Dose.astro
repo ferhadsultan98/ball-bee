@@ -1,0 +1,19 @@
+---
+// Honey by the spoon: two big ones, a small one, and an empty one for the baby.
+import { copy } from '../content/index.js';
+const { lang } = Astro.props;
+const t = copy[lang].more.dose;
+const spoons = [['big', 'big'], ['tea'], ['tea', 0]];
+---
+<section class="dose wrap">
+  <h2 class="h2" data-words>{t.title}</h2>
+  <ul>{t.items.map(([who, much], i) => (
+    <li>
+      <span class="dose__spoons" aria-hidden="true">{spoons[i].filter(Boolean).map((s) => (
+        <svg class={`spoon spoon--${s}`} viewBox="0 0 100 300"><path d="M50 128C44 150 45 190 44 262a6 6 0 0 0 12 0C55 190 56 150 50 128Z" fill="#e6cf9f" /><ellipse cx="50" cy="70" rx="42" ry="60" fill="#efdcb2" /><ellipse cx="50" cy="70" rx="35" ry="52" fill="#fff4d6" />{i < 2 && <><ellipse cx="50" cy="73" rx="33" ry="48" fill="#f2ab20" /><path d="M50 27c15 0 28 18 28 42-9-13-20-17-32-15S28 60 24 66C25 43 36 27 50 27Z" fill="#fbd467" /></>}</svg>
+      ))}</span>
+      <h3>{who}</h3><p class="head-font">{much}</p>
+    </li>
+  ))}</ul>
+  <p class="dose__note">{t.note}</p>
+</section>

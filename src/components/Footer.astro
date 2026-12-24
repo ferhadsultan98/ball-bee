@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { FACEBOOK, INSTAGRAM, MAP, PHONE, PHONE_LABEL, copy, url, wa } from '../content/index.js';
+// short: the contact page already has the number, so its footer leaves it out.
+const { lang, short = false } = Astro.props;
+const t = copy[lang];
+---
+<footer class:list={['foot', { 'foot--short': short }]} data-foot>
+  <canvas class="foot__honey" aria-hidden="true"></canvas>
+  <div class="foot__in" data-pool>
+    <div class="foot__brand">
+      <a class="foot__logo" href={url(lang)} aria-label={`BalBee: ${t.nav.home}`}><Logo /></a>
+      {short ? <p class="h3 head-font">{t.foot.line}</p> : <h2 class="h3">{t.call.title}</h2>}
+    </div>
+    {!short && <><a class="foot__phone head-font" href={`tel:${PHONE}`}>{PHONE_LABEL}</a>
+    <div class="foot__ask"><p class="lead">{t.call.text}</p><a class="btn btn--ink" href={wa(t.hello)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.ui.write}</a></div></>}
+    <div class="foot__more">
+      <nav aria-label={t.foot.pages}><ul>{['products', 'about', 'learn', 'gallery', 'blog', 'contact'].map((k) => <li><a href={url(lang, k)}>{t.nav[k]}</a></li>)}</ul></nav>
+      <address><a href={MAP} target="_blank" rel="noopener">{t.place.address}</a></address>
+      <p class="foot__social"><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></p>
+      <p class="foot__end">© {new Date().getFullYear()} BalBee. {t.foot.rights}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,5 @@
+---
+import Logo from './Logo.astro';
+---
+<div class="opening" data-opening aria-hidden="true"><div class="opening__logo"><Logo class="logo--draw" /></div></div>
+<script is:inline>document.documentElement.classList.contains('is-opening') || document.querySelector('[data-opening]').remove();</script>

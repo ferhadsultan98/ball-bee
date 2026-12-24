@@ -1,0 +1,12 @@
+---
+// 320 cells of a comb, one for each consignment that was tested; 147 of them are dark.
+const { stat, all = 320, part = 147, cols = 32 } = Astro.props;
+const cell = (i) => { const row = Math.floor(i / cols); return `M${((i % cols) * 10 + (row % 2) * 5 + 5).toFixed(0)} ${(row * 8.7 + 0.6).toFixed(1)}l4.2 2.4v4.9l-4.2 2.4-4.2-2.4v-4.9z`; };
+const run = (a, b) => Array.from({ length: b - a }, (_, i) => cell(a + i)).join('');
+const label = `${stat.a}: ${part}, ${stat.b}: ${all - part}`;
+---
+<figure class="share">
+  <p class="share__n head-font">{stat.n}</p><p class="share__t head-font">{stat.t}</p>
+  <svg viewBox="0 0 325 89" role="img" aria-label={label}><path class="share__on" d={run(0, part)} /><path class="share__off" d={run(part, all)} /></svg>
+  <figcaption><span><i class="share__on"></i>{stat.a}: {part}</span><span><i class="share__off"></i>{stat.b}: {all - part}</span></figcaption>
+</figure>

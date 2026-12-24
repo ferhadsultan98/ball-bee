@@ -1,0 +1,7 @@
+---
+// Three thousand years, written in honey.
+import { copy } from '../content/index.js';
+const { lang } = Astro.props;
+const t = copy[lang].more.age;
+---
+<section class="age wrap"><h2><b class="head-font">{t.n}</b><span class="h2 head-font">{t.t}</span></h2><p class="lead">{t.d}</p></section>

@@ -1,0 +1,8 @@
+---
+// One piece of advice, set as large as a headline, with a sip of film inside it.
+import { copy } from '../content/index.js';
+const { lang } = Astro.props;
+const t = copy[lang].more.tip;
+const [first, ...rest] = t.title.split(' ');
+---
+<section class="tip wrap"><h2 class="head-font">{first} <span class="tip__film" aria-hidden="true"><video data-film={'jar'} data-auto data-poster={`/media/film/${'jar'}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span> {rest.join(' ')}</h2><p class="lead">{t.text}</p></section>
