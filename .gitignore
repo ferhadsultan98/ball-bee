@@ -1,23 +1,8 @@
-# dependencies
-node_modules
+node_modules/
+dist/
+.astro/
+tools/out/
+.footage/
 
-# next.js
-.next
-out
-next-env.d.ts
-*.tsbuildinfo
-
-# env
-.env*.local
-
-# logs
-*.log
-
-# editor / os
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-
-# netlify
-.netlify
+.netlify/
+.env*

@@ -1,0 +1,16 @@
+---
+// Questions and answers, set like the chat an order is made in: the question on the right, BalBee answers on the left.
+import Art from './Art.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import sizes from '../data/photos.json';
+import { copy, rich, wa } from '../content/index.js';
+// item: the product talked about; photo: one of our own pictures for the other pages. Only wide screens show them.
+const { lang, faq, say, item, photo } = Astro.props;
+const c = copy[lang];
+---
+<section class="talk wrap">
+  <div class="talk__head"><h2 class="h2" data-words>{faq.h}</h2><p class="lead">{c.faq.ask}</p><a class="btn btn--honey" href={wa(say ?? c.hello)} target="_blank" rel="noopener"><Icon name="whatsapp" />{c.ui.write}</a>
+    {item && <Art item={item} class="talk__pic" />}{photo && <img class="talk__pic" src={`/media/photo/g${photo}.webp`} width={sizes[`g${photo}`][0]} height={sizes[`g${photo}`][1]} alt={c.gallery.alts[photo - 1]} loading="lazy" />}</div>
+  <ul>{faq.list.map(([q, a]) => <li data-rise><h3>{q}</h3><div><Logo /><p set:html={rich(lang, a)} /></div></li>)}</ul>
+</section>

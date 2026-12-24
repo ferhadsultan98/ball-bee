@@ -1,0 +1,5 @@
+---
+// A sentence that takes its ink word by word while the page is scrolled (scripts/creed.js).
+const { text, class: cls } = Astro.props;
+---
+<p class:list={['ink head-font', cls]} data-creed>{text.split(' ').map((w) => <><span data-w>{w}</span>{' '}</>)}</p>

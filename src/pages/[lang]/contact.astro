@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Top from '../../components/Top.astro';
+import Icon from '../../components/Icon.astro';
+import Pick from '../../components/Pick.astro';
+import { FACEBOOK, INSTAGRAM, LANGS, MAP, PHONE, PHONE_LABEL, copy, everywhere, url, wa } from '../../content/index.js';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const c = copy[lang];
+const t = c.contact;
+---
+<Base lang={lang} title={t.title} description={t.description} path={everywhere('contact')} here="contact" kind="ContactPage" trail={[[c.nav.contact, url(lang, 'contact')]]}>
+  <Top lang={lang} h1={t.h1} lead={t.lead} kind="side" film="jar" at="50% 62%"><a class="btn btn--ink" href={wa(c.hello)} target="_blank" rel="noopener"><Icon name="whatsapp" />{c.ui.write}</a></Top>
+  <div class="reach">
+    <section class="reach__call wrap">
+      <a class="reach__phone head-font" href={`tel:${PHONE}`}>{PHONE_LABEL}</a>
+      <a class="btn btn--honey" href={`tel:${PHONE}`}><Icon name="phone" />{c.nav.call}</a>
+    </section>
+    <section class="reach__place">
+      <img src="/media/photo/g2.webp" width="1040" height="780" alt={c.gallery.alts[1]} loading="lazy" />
+      <h2 class="h3">{t.address}</h2>
+      <div><p class="h2 head-font">{c.place.address}</p><a class="btn btn--honey" href={MAP} target="_blank" rel="noopener"><Icon name="pin" />{c.place.map}</a></div>
+    </section>
+    <section class="reach__how">
+      <h2 class="h3">{t.how.title}</h2>
+      <ol>{t.how.steps.map(([k, v], i) => <li><span><Icon name={['jar', 'whatsapp', 'hand-heart'][i]} /></span><div><h3 class="head-font">{k}</h3><p>{v}</p></div></li>)}</ol>
+    </section>
+    <a class="reach__net" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span><b class="h3 head-font">Instagram</b>@balbee_ariciliq</span><Icon name="out" /></a>
+    <a class="reach__net" href={FACEBOOK} target="_blank" rel="noopener"><Icon name="facebook" /><span><b class="h3 head-font">Facebook</b>balbee2020</span><Icon name="out" /></a>
+  </div>
+  <Pick lang={lang} />
+</Base>

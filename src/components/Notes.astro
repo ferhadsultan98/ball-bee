@@ -1,0 +1,11 @@
+---
+// The other posts of the blog as two cards.
+import { POSTS, copy, day, post } from '../content/index.js';
+const { lang, not, title = false } = Astro.props;
+const t = copy[lang].blog;
+const list = POSTS.filter((p) => p.key !== not).map((p) => post(lang, p));
+---
+<section class="notes wrap">
+  {title && <h2 class="h2" data-words>{t.other}</h2>}
+  <ul>{list.map((p) => <li><a href={p.href}><span class="notes__pic"><img src={p.pic} width={p.w} height={p.h} alt="" loading="lazy" /></span><span class="notes__from">{day(lang, p.date)}, {p.min} {t.min}</span><strong class="h3 head-font">{p.t}</strong><span class="notes__text">{p.excerpt}</span></a></li>)}</ul>
+</section>

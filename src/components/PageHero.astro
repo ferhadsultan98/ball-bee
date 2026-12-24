@@ -1,0 +1,18 @@
+---
+// Every page opens the same way: its own film, honey running down from the header, the title on the pool.
+import Film from './Film.astro';
+import Icon from './Icon.astro';
+import { copy } from '../content/index.js';
+const { lang, h1, lead, film, still, home = false, at = '50% 50%', class: cls } = Astro.props;
+const t = copy[lang];
+---
+<section class:list={['hero', { 'hero--page': !home }, cls]} data-hero style={`--at:${at}`}>
+  <div class="hero__film"><Film film={film} wide={still ?? `/media/film/${film}-w.webp`} /><slot name="stage" /></div>
+  <canvas class="hero__honey" aria-hidden="true"></canvas>
+  <div class="hero__pool" data-pool>
+    <slot name="above" />
+    <h1 class="hero__h1" data-words={home}>{h1}</h1>
+    <div class="hero__row"><p class="lead" data-rise={home} style="--d:260ms">{lead}</p><slot /></div>
+  </div>
+  <button class="round hero__stop" type="button" data-stopper data-pause={t.ui.pause} data-play={t.ui.play} aria-label={t.ui.pause}><Icon name="pause" class="i-pause" /><Icon name="play" class="i-play" /></button>
+</section>

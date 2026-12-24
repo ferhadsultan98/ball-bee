@@ -1,0 +1,15 @@
+---
+import { copy } from '../content/index.js';
+const { lang } = Astro.props;
+// Three pictures stand inside the sentence, each before the word it belongs to.
+const PIC = { az: { arıçılar: 'keeper', arı: 'comb', süfrənizə: 'jars' }, en: { beekeepers: 'keeper', bees: 'comb', table: 'jars' }, ru: { пчеловоды: 'keeper', пчёлы: 'comb', стол: 'jars' } }[lang];
+const SRC = { keeper: '/media/photo/g3-s.webp', comb: '/media/film/bees-w.webp', jars: '/media/photo/g1-s.webp' };
+const used = new Set();
+const words = copy[lang].home.creed.split(' ').map((w) => {
+  const pic = PIC[w.replace(/[.,:?!]/g, '').toLowerCase()];
+  if (!pic || used.has(pic)) return { w };
+  used.add(pic);
+  return { w, pic };
+});
+---
+<section class="creed" data-creed><p class="head-font">{words.map(({ w, pic }) => <>{pic && <><img data-w class={`creed__pic creed__pic--${pic}`} src={SRC[pic]} alt="" width="320" height="140" loading="lazy" />{' '}</>}<span data-w>{w}</span>{' '}</>)}</p></section>

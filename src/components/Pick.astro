@@ -1,0 +1,12 @@
+---
+// Six ready messages: the product is chosen here, WhatsApp opens with the text already written.
+import Art from './Art.astro';
+import Icon from './Icon.astro';
+import { PRODUCTS, copy, product, wa } from '../content/index.js';
+const { lang } = Astro.props;
+const c = copy[lang];
+---
+<section class="pick wrap">
+  <div class="pick__head"><h2 class="h2" data-words>{c.more.pick.title}</h2><p class="lead">{c.more.pick.text}</p></div>
+  <ul>{PRODUCTS.map((x) => product(lang, x)).map((p) => <li><a href={wa(c.orderText(p))} target="_blank" rel="noopener"><Art item={p} /><span><b class="h3 head-font">{p.name}</b>{p.price} ₼, {p.size}</span><Icon name="whatsapp" /></a></li>)}</ul>
+</section>

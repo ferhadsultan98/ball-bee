@@ -1,0 +1,280 @@
+// Azərbaycan dilində bütün mətnlər. Faktlar yalnız balbee.az saytındandır (dekabr 2026).
+export default {
+  code: 'az', name: 'Azərbaycanca', locale: 'az_AZ',
+  skip: 'Məzmuna keç',
+  hello: 'Salam, BalBee saytından yazıram.',
+  orderText: (p) => `Salam, ${p.name} (${p.size}) sifariş etmək istəyirəm.`,
+  nav: { label: 'Əsas menyu', langs: 'Dil', open: 'Menyunu aç', close: 'Menyunu bağla', home: 'Ana səhifə', products: 'Məhsullar', about: 'Haqqımızda', learn: 'Bal haqqında', gallery: 'Qalereya', blog: 'Bloq', contact: 'Əlaqə', order: 'Sifariş et', call: 'Zəng et', crumbs: 'Səhifənin yeri' },
+  ui: { write: 'WhatsApp-da yaz', pause: 'Hərəkəti dayandır', play: 'Hərəkəti davam etdir', turn: 'Bankanı çevir', prev: 'Əvvəlki', next: 'Növbəti', close: 'Bağla', of: '/', scroll: 'Səhifənin mövqeyi' },
+
+  home: {
+    title: 'Təbii bal birbaşa arıçıdan: BalBee, Qarayazı meşəsi',
+    description: 'Qarayazı meşəsindən təbii bal: 1 kq bal {mese-cemen}, pətək balı {petek}, perqa {perqa}, çiçək tozu {tozcuq}. Qızdırmadan süzülür, qatqı yoxdur. WhatsApp ilə sifariş.',
+    h1: 'Qarayazı meşəsinin balı',
+    lead: 'Arılarımız onu Kür qırağındakı akasiyadan və çöl çiçəklərindən yığır. Biz isə qızdırmadan süzüb bankaya doldururuq, içinə heç nə qatmırıq.',
+    choose: 'Məhsullara bax',
+    creed: 'Balımızı təcrübəli arıçılar yığır. İçinə nə şəkər, nə qatqı düşür: arı necə hazırlayıbsa, süfrənizə də elə gəlir.',
+    path: {
+      title: 'Çiçəkdən bankaya',
+      intro: 'Pətəkdən bankaya qədər hər iş bizim əlimizdən keçir.',
+      steps: [
+        { t: 'Nektar', d: 'Arılar akasiyanı, yulğunu və çöl çiçəklərini gəzib nektar yığır.' },
+        { t: 'Pətək', d: 'Nektar pətəkdə yetişir, fermentləşir və öz-özünə bala çevrilir. Dolan gözləri arılar mumla möhürləyir.' },
+        { t: 'Süzmə', d: 'Balı qızdırmadan süzürük. Əlavə heç nə qatmırıq.' },
+        { t: 'Banka', d: 'Özümüz qablaşdırırıq, bal arıçının əlindən birbaşa sizə çatır.' },
+      ],
+    },
+    shelf: { title: 'Arıxanadan altı məhsul', intro: 'Hər birini əllə seçir, süzür və qablaşdırırıq.', all: 'Bütün məhsullar', more: 'Ətraflı bax' },
+    good: {
+      title: 'Kiçik qaşıq, böyük fayda',
+      items: [
+        { icon: 'energy', t: 'Enerji verir', d: 'Tərkibindəki təbii şəkərlər günboyu güc verir.' },
+        { icon: 'shield', t: 'İmmuniteti dəstəkləyir', d: 'Antioksidantlarla zəngindir, orqanizmi qorumağa kömək edir.' },
+        { icon: 'wound', t: 'Yaraya kömək edir', d: 'Antibakterial xüsusiyyəti yaranın sağalmasına kömək edir.' },
+        { icon: 'belly', t: 'Həzmə yaxşıdır', d: 'Bağırsaqların işini dəstəkləyir.' },
+        { icon: 'skin', t: 'Dərini nəmləndirir', d: 'Təbii nəmləndirici kimi dəriyə qulluq edir.' },
+      ],
+      note: 'Bal qidadır, dərman deyil. Xəstəlik zamanı həkimlə məsləhətləşin.',
+    },
+    place: { title: 'Arıxanamız Ağstafadadır', text: 'Kür sahilindəki Qarayazı meşəsi akasiya, yulğun və yabanı çiçəklərlə doludur. Bu şəkillər bizim arıxanadan və bizim bankalardandır.', more: 'Qalereyaya bax' },
+    learn: { title: 'Bal haqqında', intro: 'Balın faydası, tarixi və necə yarandığı barədə qısa yazılar.' },
+    quotes: { title: 'Bal haqqında deyilənlər' },
+    journal: { title: 'Bloqdan', all: 'Bütün yazılar' },
+  },
+
+  call: { title: 'Hansı balı seçəcəyinizi bilmirsiniz?', text: 'WhatsApp-⁠da yazın, ya da zəng edin. Sizə uyğun olanı birlikdə seçək.' },
+  foot: { line: 'Qarayazı meşəsindən təbii bal', pages: 'Səhifələr', contact: 'Əlaqə', rights: 'Bütün hüquqlar qorunur.' },
+  place: { address: 'Ağstafa rayonu, Qarayazı meşəsi', map: 'Xəritədə aç' },
+
+  quotes: [
+    { q: 'Həyat bir çiçəkdir, sevgi isə onun balı.', who: 'Viktor Hüqo', role: 'fransız yazıçısı' },
+    { q: 'Arılar kiçik canlılardır, amma verdikləri bal insanlığa böyük töhfədir.', who: 'Aristotel', role: 'filosof və alim' },
+    { q: 'Bal təbiətin ən qiymətli hədiyyəsidir: həm şəfa, həm də uzun ömür mənbəyidir.', who: 'Hippokrat', role: 'qədim yunan həkimi' },
+  ],
+
+  about: {
+    title: 'Haqqımızda: BalBee, Ağstafada arıxana', description: 'BalBee Ağstafada, Qarayazı meşəsinin çiçəklərindən əlavəsiz təbii bal hazırlayır. Balı təcrübəli arıçılar yığır.',
+    h1: 'Balı arı hazırlayır, biz qoruyuruq', lead: 'BalBee Ağstafada, Kür sahilindəki Qarayazı meşəsində arıçılıqla məşğuldur.',
+    story: { title: 'Nə edirik', text: ['Balımızı təcrübəli arıçılar tamamilə təbii yolla yığır, içinə heç bir əlavə qatılmır.', 'İstəyirik ki, sağlam qidalanmaq istəyən hər kəsin süfrəsində əsl bal olsun. Missiyamız elə budur.'] },
+    values: { title: 'Nəyə görə bizim bal', items: [
+      { t: 'Təbii', d: 'Nə əlavə, nə şəkər, nə də qatqı. Bankada yalnız arıların zəhməti var.' },
+      { t: 'Yerli', d: 'Ağstafa rayonu, Kür sahilindəki Qarayazı meşəsinin zəngin florası.' },
+      { t: 'Şəffaf', d: 'Hər məhsulun haradan gəldiyini və içində nə olduğunu açıq deyirik.' },
+    ] },
+    label: 'Bankanın üstündə yazmışıq: «Kiçik biznesə dəstəyiniz üçün təşəkkür edirik».',
+  },
+
+  products: {
+    title: 'Bal qiyməti: 1 kq təbii bal {mese-cemen}-dan', description: 'Meşə-çəmən və dağ balı {dag}, pətək balı {petek}, perqa {perqa}, çiçək tozu və zabrus {zabrus}. BalBee məhsullarının çəkisi, qiyməti və fərqi. Birbaşa arıçıdan.',
+    h1: 'Məhsullarımız', lead: 'Meşə-çəmən balından arı çörəyinə qədər, hamısı əlavəsiz və birbaşa arıçıdan.',
+    how: 'Sifariş WhatsApp-⁠da qəbul olunur. Adətən bir neçə dəqiqəyə cavab veririk.',
+    size: 'Çəki', about: 'Məhsul haqqında', inside: 'Tərkibi', from: 'Hansı bitkilərdən', good: 'Faydaları', take: 'Necə qəbul edilir', care: 'Kimlər ehtiyatlı olmalıdır', others: 'Digər məhsullar',
+    updated: 'Qiymətlər bu tarixə görədir:', facts: ['Əlavəsiz', 'Birbaşa arıçıdan'], forest: 'Qarayazı meşəsindən',
+    note: 'Arı məhsulları qidadır, dərman deyil. Buradakı məlumat həkim məsləhətini əvəz etmir.',
+  },
+  items: {
+    'mese-cemen': {
+      title: 'Meşə-çəmən balı, 1 kq: qiyməti və faydaları', name: 'Meşə-çəmən balı', size: '1 kq', short: 'Onlarla çiçəyin nektarı bir bankada: qırmızı və ağ akasiya, yulğun, çəmən otları.',
+      description: 'Meşə-çəmən balı, 1 kq, {mese-cemen}. Qarayazı meşəsinin akasiya, yulğun və çöl çiçəklərindən yığılan polifloral bal. Tərkibi, faydaları və qəbul qaydası.',
+      about: ['Arılar bu balı bir bitkidən yox, meşədə və çəmənlikdə bitən çoxlu yabanı çiçəkdən və dərman bitkisindən yığır. Ona görə buna polifloral bal da deyirlər.', 'Yığım əsasən yazda və yayda, Kür qırağındakı Qarayazı Dövlət Qoruğunun meşələrində gedir.'],
+      from: ['Qırmızı akasiya', 'Ağ akasiya', 'Yulğun', 'Yonca', 'Üzərlik', 'Adaçayı', 'Çobanyastığı', 'Kəklikotu', 'Ballıbasma'],
+      inside: [['Təbii şəkərlər', 'fruktoza, qlükoza'], ['Vitaminlər', 'B1, B2, B6, C, E, K'], ['Minerallar', 'dəmir, maqnezium, kalium, kalsium, fosfor, sink'], ['Digər', 'amin turşuları, fermentlər, polen izləri, efir yağları, antioksidantlar']],
+      insideNote: 'Tərkib arıların gəzdiyi bitkilərdən asılı olaraq dəyişə bilər.',
+      good: [['İmmunitet', 'Orqanizmin müqavimətini dəstəkləyir.'], ['Soyuqdəymə', 'Boğaz ağrısı, öskürək və burun axması zamanı içirlər.'], ['Ürək və damarlar', 'Qan dövranını dəstəkləyir.'], ['Yuxu və sakitlik', 'Yorğunluğu və gərginliyi azaltmağa kömək edir.'], ['Həzm', 'Bağırsaq mikroflorasına yaxşı təsir edir.'], ['Dəri', 'Maska və kosmetik qarışıqlarda işlədilir.']],
+      take: [['Böyüklər', 'Gündə 1–2 xörək qaşığı, səhər və axşam, yeməkdən əvvəl və ya sonra.'], ['3 yaşdan yuxarı uşaqlar', 'Gündə 1 çay qaşığı.'], ['Nə ilə', 'Tək, acqarına və ya ilıq suda həll edib. Limon, zəncəfil, süd və bitki çayı ilə də yaxşıdır.'], ['Üz maskası', 'Bal, zeytun yağı və limonu qarışdırıb dəriyə çəkmək olar.']],
+      care: ['Arı məhsullarına allergiyası olanlara məsləhət görülmür.', '1 yaşına çatmamış uşağa bal vermək olmaz: botulizm riski var.', 'Şəkərli diabeti olanlar əvvəlcə həkimlə məsləhətləşməlidir.', 'Hamilə və süd verən qadınlar yalnız təbii, analizdən keçmiş bal yeməlidir.'],
+    },
+    dag: {
+      title: 'Dağ balı, 1 kq: qiyməti, faydaları, tərkibi', name: 'Dağ balı', size: '1 kq', short: 'Cökə, itburnu, kəklikotu və dağ nanəsi. Rəngi tünd, ətri güclü.',
+      description: 'Dağ balı, 1 kq, {dag}. Yüksək dağların çiçəklərindən və dərman bitkilərindən yığılan ətirli bal. Tərkibi, faydaları və qəbul qaydası.',
+      about: ['Dağ balını arılar yüksək dağlıq yerlərdəki çiçəklərdən və dərman bitkilərindən yığır. İnsan əli az dəydiyindən bu yerlər ekoloji cəhətdən təmizdir.', 'Rəngi sarımtıl-qonurdan tünd qəhvəyiyə qədər dəyişir, ətri özünəməxsus və güclüdür.'],
+      from: ['Cökə', 'Qaratikan', 'Böyürtkən', 'İtburnu', 'Kəklikotu', 'Ballıbasma', 'Dağ nanəsi', 'Qaraqınıq', 'Çobanyastığı', 'Zəfəran', 'Yonca'],
+      inside: [['Təbii şəkərlər', 'fruktoza, qlükoza'], ['Vitaminlər', 'B1, B2, B3, B6, C, K'], ['Minerallar', 'kalium, dəmir, maqnezium, sink, kalsium'], ['Fermentlər', 'diastaza, invertaza, qlükoza oksidaza'], ['Digər', 'amin turşuları, antioksidantlar, flavonoidlər']],
+      insideNote: 'Tərkib balın yığıldığı yerə və oradakı bitkilərə görə dəyişə bilər.',
+      good: [['İmmunitet', 'Orqanizmin müqavimətini dəstəkləyir.'], ['Soyuqdəymə', 'Öskürək və boğaz ağrısı zamanı içirlər.'], ['Zehin', 'Zehni yorğunluğu azaltmağa kömək edir.'], ['Ürək və damarlar', 'Qan dövranını dəstəkləyir.'], ['Həzm', 'Mədəni sakitləşdirməyə kömək edir.'], ['Dəri', 'Antibakterial xüsusiyyətinə görə xaricdən də çəkilir.']],
+      take: [['Böyüklər', 'Gündə 1–2 xörək qaşığı, səhər acqarına və ya yatmazdan əvvəl.'], ['3 yaşdan yuxarı uşaqlar', 'Gündə 1 çay qaşığı.'], ['Nə ilə', 'Ən yaxşısı tək yeməkdir. İlıq su, süd və bitki çayı ilə, limon, zəncəfil və darçınla da olar.'], ['Diqqət', 'Balı qaynar suya qatmayın: fermentləri itir. İlıq su kifayətdir.']],
+      care: ['Arı məhsullarına allergiyası olanlara məsləhət görülmür.', '1 yaşına çatmamış uşağa bal vermək olmaz: botulizm riski var.', 'Şəkərli diabeti olanlar yalnız həkim nəzarəti ilə yeməlidir.', 'Hamilə və süd verən qadınlar yalnız analizdən keçmiş bal yeməlidir.'],
+    },
+    tozcuq: {
+      title: 'Çiçək tozu: qiyməti, istifadə qaydası, faydaları', name: 'Çiçək tozu', size: '100 qram', short: 'Arıların ayaqlarında gətirdiyi rəngbərəng dənələr. Zülalla zəngindir.',
+      description: 'Çiçək tozu (polen), 100 qram, {tozcuq}. Arıların çiçəklərdən yığdığı, zülal və vitaminlərlə zəngin məhsul. Tərkibi və qəbul qaydası.',
+      about: ['Çiçək tozunu, yəni poleni, arılar çiçəklərdən yığır, bir az balla qarışdırıb yuvaya gətirir.', 'Kiçik dənələrin içində çoxlu qida maddəsi var, ona görə onu yeməyə əlavə kimi qəbul edirlər.'],
+      inside: [['Zülallar', '20–35%'], ['Karbohidratlar', '30–55%'], ['Yağlar və yağ turşuları', '1–10%'], ['Amin turşuları', '20-dən çox'], ['Vitaminlər', 'B1, B2, B3, B5, B6, B12, C, D, E, A'], ['Minerallar', 'dəmir, sink, kalsium, maqnezium, fosfor, kalium, selen'], ['Digər', 'fermentlər, antioksidantlar, flavonoidlər']],
+      good: [['İmmunitet', 'Orqanizmin müqavimətini dəstəkləyir.'], ['Enerji', 'Fiziki və zehni yorğunluq zamanı qəbul edirlər.'], ['Həzm', 'Mədə-bağırsağın işini nizamlamağa kömək edir.'], ['Dəmir', 'Tərkibindəki dəmir qanyaranmanı dəstəkləyir.'], ['Sakitlik', 'Gərginlik və yuxusuzluq zamanı kömək edə bilər.'], ['Dəri və saç', 'Dərinin elastikliyini dəstəkləyir.']],
+      take: [['Böyüklər', 'Gündə 1–2 çay qaşığı (təxminən 5–10 qram), səhər acqarına.'], ['3 yaşdan yuxarı uşaqlar', 'Gündə yarım çay qaşığı. Az miqdarda başlayın.'], ['Nə ilə', 'Su, bal, qatıq və ya ilıq südlə qarışdırıb.'], ['Nə qədər', '30–40 gün, sonra 10 gün fasilə. Fasilədən sonra təkrar etmək olar.']],
+      care: ['Polenə allergiyası olanlar qəbul etməməlidir.', 'Astması olanlarda və arı məhsullarına həssas adamlarda reaksiya yarada bilər.', 'Hamilə və əmizdirən qadınlar həkimlə məsləhətləşməlidir.', 'Diabeti olanlar və insulin qəbul edənlər ehtiyatlı olmalıdır.'],
+    },
+    petek: {
+      title: 'Pətək balı, 1 kq: qiyməti, necə yeyilir', name: 'Pətək balı', size: '1 kq', short: 'Süzülməmiş bal, arının öz mumunda. Kəsib çeynəyə-çeynəyə yeyilir.',
+      description: 'Pətək balı, 1 kq, {petek}. Arının öz mumunda, süzülməmiş təbii bal. Tərkibi, faydaları və necə yeyildiyi.',
+      about: ['Pətək balı arıların şanda, yəni mum gözlərdə hazırladığı baldır. Nektarı gözlərə yığır, yetişdirir, sonra üstünü mumla qapayırlar.', 'Arıçı mövsümdə qovana boş çərçivə qoyur, arılar onu doldurur. Biz pətəyi bütöv, mumu ilə birlikdə götürürük.'],
+      inside: [['Təbii bal', 'fruktoza, qlükoza, su, fermentlər'], ['Arı mumu', 'pətəyin divarları'], ['Vitaminlər', 'B1, B2, B6, C, PP'], ['Minerallar', 'kalium, maqnezium, dəmir, sink, fosfor'], ['Fermentlər', 'amilaza, invertaza, diastaza'], ['Digər', 'antioksidantlar, efir yağları, mikroelementlər']],
+      good: [['İmmunitet', 'Orqanizmin müqavimətini dəstəkləyir.'], ['Boğaz', 'Soyuqdəymə və öskürək zamanı çeynəyirlər.'], ['Diş və diş əti', 'Çeynədikcə ağız boşluğunu təmizləməyə kömək edir.'], ['Həzm', 'Mədə və bağırsaqların işini dəstəkləyir.'], ['Enerji', 'Yorğunluğu azaltmağa kömək edir.'], ['Yerli çiçəklər', 'Mövsümi həssaslığı azaltmağa kömək edə bilər.']],
+      take: [['Böyüklər', 'Gündə 1–2 çay qaşığı (təxminən 10–20 qram).'], ['3 yaşdan yuxarı uşaqlar', 'Gündə 1 çay qaşığı.'], ['Necə', '5–10 dəqiqə çeynəyin. Mumu atmaq olar, azca udsanız, zərəri yoxdur.'], ['Nə vaxt', 'Səhər acqarına və ya yeməkdən 1 saat sonra.']],
+      care: ['Arı məhsullarına allergiyası olanlara məsləhət görülmür.', '1 yaşına çatmamış uşağa bal vermək olmaz.', 'Şəkərli diabeti olanlar əvvəlcə həkimlə məsləhətləşməlidir.', 'Hamilə və süd verən qadınlar yalnız təmiz şəraitdə hazırlanmış pətək balı yeməlidir.'],
+    },
+    zabrus: {
+      title: 'Zabrus nədir? Qiyməti və istifadə qaydası', name: 'Zabrus', full: 'Zabrus, balın möhürü', size: '250 qram', short: 'Arının dolu gözlərin üstünə vurduğu mum möhür. Saqqız kimi çeynənir.',
+      description: 'Zabrus (balın möhürü), 250 qram, {zabrus}. Pətək gözlərinin mum qapaqları: mum, propolis və az miqdarda bal. Tərkibi və necə çeynənildiyi.',
+      about: ['Arılar balla dolan gözlərin üstünü mum qapaqla bağlayır. Bal süzülməzdən əvvəl bu qapaqları kəsib ayırırıq: zabrus elə budur.', 'İçində mum, propolis, bir az bal və fermentlər var.'],
+      inside: [['Əsası', 'təbii arı mumu'], ['Propolis', 'arı yapışqanı'], ['Bal', 'az miqdarda'], ['Fermentlər', 'amilaza, diastaza'], ['Vitaminlər', 'əsasən B qrupu'], ['Minerallar', 'dəmir, sink, maqnezium'], ['Digər', 'antioksidantlar']],
+      good: [['İmmunitet', 'Orqanizmin müdafiəsini dəstəkləyir.'], ['Burun və boğaz', 'Burun axması və boğaz ağrısı zamanı çeynəyirlər.'], ['Ağız və dişlər', 'Çeynədikcə diş ətlərinə yaxşı təsir edir.'], ['Həzm', 'Mədə və bağırsaq florasını dəstəkləyir.'], ['Mövsümi həssaslıq', 'Burun axmasını yüngülləşdirə bilər.'], ['Enerji', 'Yorğunluğu azaltmağa kömək edir.']],
+      take: [['Böyüklər', 'Gündə 2–3 dəfə, hər dəfə 1 çay qaşığı (təxminən 5 qram).'], ['Necə', 'Ən azı 10–15 dəqiqə çeynəyin.'], ['3 yaşdan yuxarı uşaqlar', 'Az miqdarda, nəzarətlə və həkim məsləhəti ilə.'], ['Nə qədər', '7–10 gün, sonra fasilə verin.']],
+      care: ['Arı məhsullarına allergiyası olanlara məsləhət görülmür.', 'Hamilə və süd verən qadınlar yalnız həkimlə məsləhətləşdikdən sonra qəbul etməlidir.', '3 yaşına çatmamış uşaqlara verilmir.'],
+    },
+    perqa: {
+      title: 'Perqa (arı çörəyi): qiyməti, istifadə qaydası', name: 'Perqa', full: 'Perqa, arı çörəyi', size: '100 qram', short: 'Pətəkdə balla yetişmiş çiçək tozu. Arılar özləri bununla qidalanır.',
+      description: 'Perqa (arı çörəyi), 100 qram, {perqa}. Arıların pətəkdə balla və fermentlə yetişdirdiyi çiçək tozu. Tərkibi və qəbul qaydası.',
+      about: ['Perqa arıların pətək gözlərində balla və fermentlərlə yetişdirdiyi çiçək tozudur.', 'Arıların əsas qidası olduğuna görə ona arı çörəyi deyirlər.'],
+      inside: [['Vitaminlər', 'A, B1, B2, B3, B5, B6, B12, C, D, E, K'], ['Minerallar', 'kalsium, kalium, maqnezium, dəmir, sink, fosfor, selen'], ['Amin turşuları', '20-dən çox, o cümlədən əvəzolunmaz olanlar'], ['Təbii şəkərlər', 'fruktoza, qlükoza'], ['Digər', 'zülallar, karbohidratlar, fermentlər, koenzimlər, antioksidantlar']],
+      good: [['İmmunitet', 'Orqanizmin müqavimətini dəstəkləyir.'], ['Yaddaş', 'Zehni iş zamanı, yorğunluğa qarşı qəbul edirlər.'], ['Ürək və damarlar', 'Qan dövranını dəstəkləyir.'], ['Maddələr mübadiləsi', 'Metabolizmi dəstəkləyir.'], ['Sümük və oynaqlar', 'Tərkibində kalsium və fosfor var.'], ['Dəri, saç, dırnaq', 'Dərinin yenilənməsini dəstəkləyir.'], ['Hormonal tarazlıq', 'Kişilər və qadınlar bu məqsədlə də qəbul edir.'], ['Sakitlik', 'Gərginliyi azaltmağa kömək edir.']],
+      take: [['Böyüklər', 'Gündə 1–2 çay qaşığı (təxminən 5–10 qram), səhər acqarına və ya yeməkdən 30 dəqiqə əvvəl.'], ['Necə', 'Yaxşı mənimsənilməsi üçün ağızda sorun.'], ['3 yaşdan yuxarı uşaqlar', 'Gündə yarım çay qaşığı, valideyn nəzarəti ilə.'], ['Nə qədər', '1–3 ay, sonra fasilə.']],
+      care: ['Arı məhsullarına allergiyası olanlar qəbul etməməlidir.', 'İlk dəfə qəbul edirsinizsə, az miqdarda yoxlayın.'],
+    },
+  },
+
+  learn: {
+    healthbenefits: { title: 'Balın faydaları və gündəlik miqdarı', description: 'Balın tərkibi və orqanizmə faydaları, böyüklər və uşaqlar üçün gündəlik miqdar, kimlər ehtiyatlı olmalıdır. Qısa və aydın cavablar.', menu: 'Faydaları', t: 'Balın sağlamlığa faydaları', lead: 'Balda vitaminlər, minerallar və antioksidantlar var. Ona görə insanlar onu həm yemək, həm də sağlamlıq üçün evdə saxlayır.', points: ['Bal immuniteti dəstəkləyir, soyuqdəymə zamanı da kömək edir.', 'Təbii antioksidantlarla zəngindir, bunlar hüceyrələri zərərdən qoruyur.', 'Antibakterial xüsusiyyəti var, yaraların sağalmasına kömək edir.', 'Enerji verir və yorğunluğu azaldır.', 'Təbii antibiotik xüsusiyyətlərinə görə infeksiyalara qarşı da tanınır.'] },
+    honeyhistory: { title: 'Balın tarixi: qədim Misirdən bu günə', description: 'İnsanlar baldan 3 000 ildən çoxdur istifadə edir. Misirdə onu mumiyalamada işlədiblər, yunanlar tanrıların qidası sayıblar. Balın qısa tarixi.', menu: 'Tarixi', t: 'Balın tarixi', lead: 'Balın tarixi qədim Misirə qədər gedib çıxır. Arxeoloqlar balın 3 000 ildən çoxdur işləndiyini üzə çıxarıblar.', points: ['Balın tarixi qədim dövrlərə, Misir mədəniyyətinə qədər gedib çıxır.', 'Arxeoloji tapıntılara görə, bal 3 000 ildən çoxdur istifadə olunur.', 'Qədim Misirdə baldan mumiyalama zamanı da istifadə edirdilər.', 'Yunan mifologiyasında bal tanrıların qidası sayılırdı.'] },
+    naturehoney: { title: 'Bal necə yaranır və niyə xarab olmur?', description: 'Nektardan bankaya qədər dörd addım: arı nektarı pətəkdə necə bala çevirir, gözləri nə ilə möhürləyir və bal niyə uzun müddət xarab olmur.', menu: 'Necə yaranır', t: 'Bal necə yaranır', lead: 'Arı çiçəkdən nektar götürür, pətəkdə onu bala çevirir. Bu işdə nə kimyəvi maddə, nə də əlavə var.', points: ['Hər şey arının çiçəkdən yığdığı nektardan başlayır.', 'Arılar nektarı fermentləşdirib bala çevirir.', 'Bu yolda heç bir kimyəvi maddə və əlavə işlədilmir.', 'Bal özü özünü qoruyur, ona görə uzun müddət xarab olmur.'] },
+    honeyfood: { title: 'Balı nə ilə yemək olar? Bal qida kimi', description: 'Bal limon, zəncəfil, süd, qatıq və bitki çayı ilə: gündə nə qədər yemək olar və onu niyə qaynar suya qatmırlar.', menu: 'Süfrədə', t: 'Bal qida kimi', lead: 'Qədimdən balı həm yeyib, həm də dərman kimi işlədiblər. O, tez enerji verir və təbii antibiotik kimi də tanınır.', points: ['Bal qədimdən həm yemək, həm də dərman sayılıb.', 'Təbii şəkərləri sayəsində tez enerji verir.', 'Təbii antibiotik xüsusiyyətlərinə görə infeksiyalara qarşı da tanınır.', 'Bu gün desertlərdə və içkilərdə şəkərin yerinə işlədilir.'] },
+  },
+  learnUi: { title: 'Bal haqqında: faydası, tarixi, necə yaranır', description: 'Balın faydası və gündəlik miqdarı, necə yarandığı, tarixi və nə ilə yeyildiyi. BalBee arıxanasından dörd qısa yazı.', points: 'Qısaca', other: 'Başqa mövzular', shop: 'Məhsullara bax' },
+
+  gallery: {
+    title: 'Arıxana və bal şəkilləri, Qarayazı meşəsi', description: 'BalBee arıxanasından öz şəkillərimiz: Qarayazı meşəsində pətəklər, mumla möhürlənmiş çərçivələr, bal, perqa və çiçək tozu bankaları.', h1: 'Qalereya', lead: 'Arıxanamızdan, meşədən və bankalarımızdan şəkillər.',
+    alts: ['BalBee bankaları: ortada bal, yanlarda perqa və çiçək tozu', 'Arıxana: otluqda düzülmüş rəngli pətəklər', 'Arıçı əlində arılarla dolu çərçivə tutub', 'Mumla möhürlənmiş üç bal çərçivəsi', 'Pətəklərin qarşısında, əldə bal çəkilmiş peçenye', 'BalBee bankaları və qutuda pətək balı', 'Budaqda arı, arxada pətəklər', 'Üst-üstə yığılmış BalBee bankaları və çiçək tozu qutusu', 'BalBee məhsulları qara kisələrin qarşısında'],
+  },
+
+  blog: {
+    title: 'Bal və arıçılıq haqqında bloq', description: 'Əsl balı necə tanımaq olar, perqa ilə çiçək tozunun fərqi nədir, balı gündəlik necə yemək olar: bal haqqında aydın yazılar.', h1: 'Bloq', lead: 'Bal və arıçılıq haqqında yazılar.', by: 'Müəllif', min: 'dəqiqəlik yazı', other: 'Başqa yazılar', sources: 'Mənbələr',
+    posts: { honey: {
+      t: 'Təbii bal: faydası və gündəlik istifadəsi', min: 1, author: 'Zaur Sultanov',
+      excerpt: 'İnsanlar min illərdir bal yeyir. Bu yazıda balın faydasından, növlərindən və onu nə ilə yemək olduğundan danışırıq.',
+      body: ['Bal təbiətin ən qiymətli nemətlərindən biridir. Tərkibindəki antioksidantlar, vitaminlər və minerallar orqanizmi gücləndirir, immuniteti dəstəkləyir. Onu təkcə şirinliyinə görə sevmirlər: boğaz ağrısını yumşaltmaq üçün də, yaraya çəkmək üçün də baldan istifadə edirlər.', 'Təbii balın növü çoxdur: çiçək balı, meşə balı, dağ balı. Hər birinin öz dadı, öz faydası var. Gündəlik həyatda balı çaya, qatığa qatmaq, başqa təbii qidalarla yemək olar.', 'Bir şeyi unutmayın: 1 yaşına çatmamış uşağa bal vermək olmaz. Bal alanda təbii olmasına diqqət edin, çünki saxta bal sağlamlığa ziyan vura bilər.', 'Bal həm dadlıdır, həm də xeyirlidir. Ona gündəlik süfrənizdə yer ayırın.'],
+    }, real: {
+      t: 'Əsl balı necə tanımaq olar?', title: 'Əsl balı necə tanımaq olar? Standart nə deyir', min: 3,
+      excerpt: 'Ev sınaqları əsl balı saxtadan ayırmır. Beynəlxalq standart nə tələb edir, saxta bal nə qədər yayılıb və bal alanda nə soruşmalı.',
+      lead: 'Rənginə, şəkərlənməsinə və ya suda necə həll olmasına baxıb balın əsl olduğunu demək olmaz. Dəqiq cavabı yalnız laboratoriya verir. Alıcı isə balın haradan gəldiyini, hansı bitkilərdən yığıldığını və içinə nə qatıldığını soruşa bilər.',
+      parts: [
+        { h: 'Əsl bal nə deməkdir?', p: ['Codex Alimentarius beynəlxalq qida standartıdır. Orada bal arıların çiçək nektarından və ya bitki şirəsindən hazırladığı, pətəkdə saxlayıb yetişdirdiyi təbii şirin məhsul kimi izah olunur. Bal adı ilə satılan məhsula heç bir qida və qatqı əlavə etmək olmaz. Balı tərkibi dəyişəcək qədər qızdırmaq da olmaz.'],
+          norms: { title: 'Codex standartında çiçək balı üçün hədlər', list: [['Su', 'ən çoxu 20%, süpürgəotu balında 23%'], ['Fruktoza və qlükoza birlikdə', '100 qramda ən azı 60 qram'], ['Saxaroza', '100 qramda ən çoxu 5 qram, ağ akasiya balında 10 qram']] } },
+        { h: 'Saxta bal nə qədər yayılıb?', stat: { n: '46%', t: 'yoxlanan 320 partiyadan 147-si şübhəli çıxıb', a: 'şübhəli', b: 'şübhə doğurmayan' }, p: ['2021-ci ilin noyabrından 2022-ci ilin fevralına qədər 18 Avropa ölkəsi 20 ölkədən gətirilən balı yoxlayıb. Nümunələrin təxminən yarısında kənar şəkər şübhəsi yaranıb.', '«Şübhəli» hələ sübut olunmuş saxta demək deyil. Avropa Komissiyasının tədqiqat mərkəzi yazır ki, hər şübhə ayrıca araşdırılmalıdır.'] },
+        { h: 'Evdə yoxlamaq olarmı?', p: ['Balı suya damcılatmaq, kağıza sürtmək, kibritlə yandırmaq kimi sınaqlar məşhurdur, amma onlara güvənmək olmaz. Həmin mərkəzə görə, sadə bir test saxtalığı üzə çıxarmağa kifayət etmir: bəzi siroplar balı təqlid etmək üçün xüsusi hazırlanır.'] },
+        { h: 'Şəkərlənən bal saxtadır?', p: ['Xeyr. Codex standartına görə bal maye də, qatı da, qismən və ya tamamilə kristallaşmış da ola bilər. Rəngi demək olar rəngsizdən tünd qəhvəyiyə qədər dəyişir. Nə şəkərlənmə, nə də rəng balın saxta olduğunu göstərir.'] },
+        { h: 'Bal alanda nə soruşmalı?', list: ['Bal haradandır və arılar hansı bitkilərə qonub?', 'İçinə şəkər, sirop və ya başqa bir şey qatılıb?', 'Süzüləndə qızdırılıb?', 'Balı kim yığıb, onunla danışmaq olar?'], p: ['Bizim cavabımız belədir: balı təcrübəli arıçılar yığır, qızdırmadan süzürük, içinə heç nə qatmırıq. Hansı balın hansı bitkilərdən olduğu [məhsulun öz səhifəsində](products) yazılıb. Qalan sualları [birbaşa bizə](contact) verin.'] },
+        { h: 'Uşağa bal vermək olar?', p: ['1 yaşına çatmamış uşağa heç bir bal vermək olmaz, lap əsl bal olsa belə. Böyük Britaniyanın səhiyyə xidməti (NHS) bunu körpə botulizmi riski ilə izah edir. Böyüklər üçün gündəlik miqdar [ayrıca yazıda](learn:healthbenefits) göstərilib.'] },
+      ],
+      sources: [['Codex Alimentarius, bal standartı CODEX STAN 12-1981 (2001-ci il redaksiyası), ingiliscə', 'https://www.ihc-platform.net/codex2001.pdf'], ['Avropa Komissiyası, JRC: «Food fraud: How genuine is your honey?», 23 mart 2023', 'https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/food-fraud-how-genuine-your-honey-2023-03-23_en'], ['NHS: körpələrə verilməməli qidalar, 18 fevral 2026', 'https://www.nhs.uk/conditions/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/']],
+    }, trio: {
+      t: 'Perqa, çiçək tozu və zabrus: fərqi nədir?', min: 2,
+      excerpt: 'Üçü də arı yuvasından gəlir, amma biri çiçəyin tozu, biri həmin tozun yetişmiş halı, biri isə balın mum qapağıdır. Cədvəldə yan-yana baxın.',
+      lead: 'Çiçək tozu arının çiçəkdən yığıb yuvaya gətirdiyi polendir. Perqa həmin tozun pətəkdə balla və fermentlərlə yetişmiş halıdır. Zabrus isə toz deyil, balla dolu gözlərin üstündəki mum qapaqdır.',
+      table: { title: 'Üçü yan-yana', head: ['tozcuq', 'perqa', 'zabrus'], rows: [
+        ['Nədir', 'Arının çiçəkdən yığdığı polen', 'Pətəkdə balla yetişmiş polen', 'Balla dolu gözlərin mum qapağı'],
+        ['İçində nə var', 'Zülal (20–35%), karbohidratlar, vitaminlər, minerallar', 'Vitaminlər, minerallar, 20-dən çox amin turşusu', 'Mum, propolis, bir az bal, fermentlər'],
+        ['Necə qəbul edilir', 'Su, bal, qatıq və ya ilıq südlə qarışdırıb', 'Ağızda soraraq', 'Ən azı 10–15 dəqiqə çeynəyib'],
+        ['Böyüklər üçün miqdar', 'Gündə 1–2 çay qaşığı', 'Gündə 1–2 çay qaşığı', 'Gündə 2–3 dəfə 1 çay qaşığı'],
+        ['Nə qədər müddət', '30–40 gün, sonra 10 gün fasilə', '1–3 ay, sonra fasilə', '7–10 gün, sonra fasilə'],
+        ['Qiyməti', '100 qram, {tozcuq}', '100 qram, {perqa}', '250 qram, {zabrus}'],
+      ] },
+      parts: [
+        { h: 'Çiçək tozu nədir?', p: ['Arılar poleni çiçəklərdən yığır, bir az balla qarışdırıb ayaqlarında yuvaya gətirir. Kiçik, rəngbərəng dənələrdir. [Çiçək tozunu](product:tozcuq) adətən səhər acqarına, suya, bala və ya qatığa qatıb yeyirlər.'] },
+        { h: 'Perqa niyə arı çörəyi adlanır?', p: ['Arılar çiçək tozunu pətəyin gözlərinə yığır, orada balla və fermentlərlə yetişdirir. Alınan məhsul onların əsas qidasıdır, ona görə [perqaya](product:perqa) arı çörəyi də deyirlər.'] },
+        { h: 'Zabrus necə alınır?', p: ['Arılar dolan gözlərin üstünü mumla bağlayır. Balı süzməzdən əvvəl bu qapaqları kəsib ayırırıq: [zabrus](product:zabrus) elə budur. Onu udmurlar, saqqız kimi çeynəyirlər.'] },
+        { h: 'Hansını seçim?', p: ['Yeməyə qatmaq sizə rahatdırsa, çiçək tozunu götürün. Tək qəbul etmək istəyirsinizsə, perqanı. Çeynəmək xoşunuza gəlirsə, zabrusu. Qərar verə bilmirsinizsə, [bizə yazın](contact), birlikdə seçək.'] },
+        { h: 'Kimlər ehtiyatlı olmalıdır?', p: ['Arı məhsullarına və ya polenə allergiyası olanlar bunları qəbul etməməlidir. Hamilə və süd verən qadınlar, diabeti və ya astması olanlar əvvəlcə həkimlə məsləhətləşsin. Zabrus 3 yaşına çatmamış uşaqlara verilmir. Bunlar qidadır, dərman deyil.'] },
+      ],
+    } },
+  },
+
+  // Sual-cavab. Cavablar yuxarıdakı mətnlərdən yığılıb.
+  faq: {
+    ask: 'Cavabı burada yoxdursa, yazın.',
+    products: { h: 'Bal alanda nə soruşurlar', list: [
+      ['1 kq təbii bal neçəyədir?', 'BalBee-də 1 kq [meşə-çəmən balı](product:mese-cemen) {mese-cemen}, 1 kq [dağ balı](product:dag) {dag}, 1 kq [pətək balı](product:petek) {petek}-dır.'],
+      ['Necə sifariş edim?', 'Məhsulun yanındakı «Sifariş et» düyməsinə basın, WhatsApp hazır mesajla açılacaq. Adətən bir neçə dəqiqəyə cavab veririk.'],
+      ['Balınıza şəkər və ya qatqı qatılır?', 'Xeyr. Balı qızdırmadan süzürük, içinə heç nə qatmırıq. [Əsl balı necə tanımaq olar?](post:real)'],
+      ['Perqa ilə çiçək tozu eyni şeydir?', 'Yox. Çiçək tozunu arı çiçəkdən gətirir, perqa isə həmin tozun pətəkdə balla yetişmiş halıdır. [Fərqi cədvəldə görün](post:trio).'],
+      ['Arı məhsulları kimlərə olmaz?', 'Arı məhsullarına allergiyası olanlara məsləhət görülmür. 1 yaşına çatmamış uşağa bal vermək olmaz. Diabeti olanlar əvvəlcə həkimlə məsləhətləşməlidir.'],
+    ] },
+    items: {
+      'mese-cemen': { h: 'Meşə-çəmən balı haqqında suallar', list: [
+        ['Polifloral bal nədir?', 'Bir bitkidən yox, çoxlu çiçəkdən yığılan baldır. Meşə-çəmən balında akasiya, yulğun, yonca, adaçayı, çobanyastığı və başqa bitkilərin nektarı var.'],
+        ['Meşə-çəmən balı nə vaxt yığılır?', 'Əsasən yazda və yayda, Kür qırağındakı Qarayazı Dövlət Qoruğunun meşələrində.'],
+        ['Gündə nə qədər yemək olar?', 'Böyüklər 1–2 xörək qaşığı, 3 yaşdan yuxarı uşaqlar 1 çay qaşığı.'],
+        ['Dağ balından nə ilə fərqlənir?', 'Meşə-çəmən balı Kür qırağının çiçəklərindəndir. [Dağ balı](product:dag) isə yüksək dağlıq yerlərdən gəlir, rəngi tünd, ətri güclüdür.'],
+      ] },
+      dag: { h: 'Dağ balı haqqında suallar', list: [
+        ['Dağ balı necə olur?', 'Rəngi sarımtıl-qonurdan tünd qəhvəyiyə qədər dəyişir, ətri güclü və özünəməxsusdur.'],
+        ['Dağ balı hansı çiçəklərdəndir?', 'Cökə, itburnu, böyürtkən, kəklikotu, dağ nanəsi, qaraqınıq və başqa dağ bitkilərindən.'],
+        ['Dağ balını çaya qatmaq olar?', 'Olar, amma çay ilıq olsun. Qaynar suda bal fermentlərini itirir.'],
+        ['1 kq dağ balı neçəyədir?', '{dag}. WhatsApp-da yazıb sifariş edə bilərsiniz.'],
+      ] },
+      tozcuq: { h: 'Çiçək tozu haqqında suallar', list: [
+        ['Çiçək tozu nədir?', 'Arının çiçəklərdən yığdığı, bir az balla qarışdırıb yuvaya gətirdiyi polendir. Tərkibinin 20–35%-i zülaldır.'],
+        ['Çiçək tozunu necə qəbul edirlər?', 'Böyüklər gündə 1–2 çay qaşığı, səhər acqarına. Suya, bala, qatığa və ya ilıq südə qatmaq olar.'],
+        ['Neçə gün qəbul etmək olar?', '30–40 gün, sonra 10 gün fasilə. Fasilədən sonra təkrar etmək olar.'],
+        ['Perqadan fərqi nədir?', '[Perqa](product:perqa) həmin tozun pətəkdə balla və fermentlərlə yetişmiş halıdır. [Üç məhsulu cədvəldə müqayisə edin](post:trio).'],
+      ] },
+      petek: { h: 'Pətək balı haqqında suallar', list: [
+        ['Pətək balı necə yeyilir?', 'Bir tikə kəsib 5–10 dəqiqə çeynəyirlər. Mumu sonra atmaq olar.'],
+        ['Mumu udmaq olar?', 'Azca udsanız, zərəri yoxdur.'],
+        ['Süzülmüş baldan nə ilə fərqlənir?', 'Süzülmür: bal arının öz mum gözlərində qalır. Pətəyi bütöv, mumu ilə birlikdə götürürük.'],
+        ['1 kq pətək balı neçəyədir?', '{petek}. WhatsApp-da yazıb sifariş edə bilərsiniz.'],
+      ] },
+      zabrus: { h: 'Zabrus haqqında suallar', list: [
+        ['Zabrus nədir?', 'Arının balla dolu gözlərin üstünə vurduğu mum qapaqdır. Bal süzülməzdən əvvəl kəsilib ayrılır. İçində mum, propolis, bir az bal və fermentlər var.'],
+        ['Zabrusu necə çeynəyirlər?', 'Gündə 2–3 dəfə 1 çay qaşığı, hər dəfə ən azı 10–15 dəqiqə. 7–10 gündən sonra fasilə verirlər.'],
+        ['Uşaqlara vermək olar?', '3 yaşına çatmamış uşaqlara verilmir. Böyük uşaqlara az miqdarda, nəzarətlə və həkim məsləhəti ilə.'],
+        ['250 qram zabrus neçəyədir?', '{zabrus}. [Perqa və çiçək tozu ilə müqayisəsi](post:trio) ayrıca yazıdadır.'],
+      ] },
+      perqa: { h: 'Perqa haqqında suallar', list: [
+        ['Perqa nədir?', 'Arıların pətək gözlərində balla və fermentlərlə yetişdirdiyi çiçək tozudur. Arıların əsas qidası olduğuna görə ona arı çörəyi deyirlər.'],
+        ['Perqanı necə qəbul edirlər?', 'Böyüklər gündə 1–2 çay qaşığı, səhər acqarına və ya yeməkdən 30 dəqiqə əvvəl. Ağızda sormaq lazımdır.'],
+        ['Nə qədər müddət qəbul etmək olar?', '1–3 ay, sonra fasilə.'],
+        ['Perqa ilə çiçək tozunun fərqi nədir?', '[Çiçək tozunu](product:tozcuq) arı çiçəkdən gətirir, perqa isə pətəkdə balla yetişir. [Fərqi cədvəldə görün](post:trio).'],
+      ] },
+    },
+    learn: {
+      healthbenefits: { h: 'Bal və sağlamlıq: qısa cavablar', list: [
+        ['Gündə nə qədər bal yemək olar?', 'Böyüklər 1–2 xörək qaşığı, 3 yaşdan yuxarı uşaqlar 1 çay qaşığı.'],
+        ['Körpəyə bal vermək olar?', '1 yaşına çatmamış uşağa bal vermək olmaz: botulizm riski var.'],
+        ['Bal kimlərə olmaz?', 'Arı məhsullarına allergiyası olanlara məsləhət görülmür. Şəkərli diabeti olanlar əvvəlcə həkimlə məsləhətləşməlidir.'],
+        ['Bal dərmandır?', 'Xeyr, bal qidadır. Xəstəlik zamanı həkimə müraciət edin.'],
+      ] },
+      naturehoney: { h: 'Balın yaranması: qısa cavablar', list: [
+        ['Bal niyə xarab olmur?', 'Özü özünü qoruyur. Balda su azdır: beynəlxalq standarta görə çiçək balında ən çoxu 20% ola bilər.'],
+        ['Arılar gözləri nə ilə bağlayır?', 'Mumla. Bal süzülməzdən əvvəl kəsilən bu qapaqlara [zabrus](product:zabrus) deyirlər.'],
+        ['Balı niyə qızdırmırsınız?', 'Bal çox qızanda fermentlərini itirir. Ona görə qızdırmadan süzürük. Evdə də balı qaynar yox, ilıq suya qatın.'],
+        ['Şəkərlənən bal saxtadır?', 'Xeyr, təbii bal da kristallaşa bilər. [Əsl balı necə tanımaq olar?](post:real)'],
+      ] },
+      honeyfood: { h: 'Bal süfrədə: qısa cavablar', list: [
+        ['Balı nə ilə yemək olar?', 'Limon, zəncəfil, süd, qatıq, bitki çayı və darçınla. [Pətək balını](product:petek) isə tək, çeynəyə-çeynəyə yeyirlər.'],
+        ['Balı qaynar çaya qatmaq olar?', 'Yaxşısı budur, çay ilıq olsun: qaynar suda bal fermentlərini itirir.'],
+        ['Şəkərin yerinə bal işlətmək olar?', 'Olar, desertlərdə və içkilərdə belə edirlər. Şəkərli diabeti olanlar əvvəlcə həkimlə məsləhətləşməlidir.'],
+      ] },
+    },
+  },
+
+  // Yeni bölmələrin mətnləri. Faktlar yuxarıdakı mətnlərdəndir, yeni fakt əlavə olunmayıb.
+  more: {
+    compare: { title: 'Meşə-çəmən, yoxsa dağ balı?', where: 'Haradan', plants: 'Çiçəkləri', trait: 'Özəlliyi',
+      'mese-cemen': { where: 'Kür qırağındakı Qarayazı Dövlət Qoruğunun meşələri', trait: 'Bir bitkidən yox, çoxlu yabanı çiçəkdən yığılır' },
+      dag: { where: 'Yüksək dağlıq yerlər', trait: 'Rəngi tünd, ətri güclüdür' } },
+    daily: 'Gündə nə qədər?',
+    dose: { title: 'Gündə nə qədər bal?', items: [['Böyüklər', '1–2 xörək qaşığı'], ['3 yaşdan yuxarı uşaqlar', '1 çay qaşığı'], ['1 yaşına çatmamış uşaq', 'Bal vermək olmaz']], note: 'Çox kiçik uşaqda bal botulizm riski yaradır. Şəkərli diabeti olanlar əvvəlcə həkimlə məsləhətləşməlidir.' },
+    tip: { title: 'Balı qaynar suya qatmayın', text: 'Fermentləri itir. İlıq su kifayətdir.' },
+    age: { n: '3 000', t: 'ildən çoxdur ki, insanlar baldan istifadə edir', d: 'Misirdə onu mumiyalamada işlədiblər, yunanlar isə tanrıların qidası sayıblar.' },
+    pair: { title: 'Bal və', list: ['limon', 'zəncəfil', 'süd', 'qatıq', 'bitki çayı', 'darçın'], text: 'Çayı və südü ilıq saxlayın: qaynar içkidə bal fermentlərini itirir.' },
+    flora: 'Arılarımızın gəzdiyi çiçəklər',
+    visit: 'Harada yerləşirik',
+    reads: 'Bal haqqında qısa yazılar',
+    pick: { title: 'Nə sifariş edirsiniz?', text: 'Məhsulu seçin, WhatsApp hazır mesajla açılacaq. Göndərməzdən əvvəl dəyişə bilərsiniz.' },
+    album: { apiary: 'Arıxana', comb: 'Çərçivə', jars: 'Bankalar', close: 'Yaxından', closeNote: 'Bu üç video stok çəkilişdir. Səhifədəki şəkillər isə bizimdir.', follow: 'Instagram-⁠da izləyin' },
+  },
+
+  contact: { title: 'Əlaqə və sifariş: BalBee, Ağstafa', description: 'BalBee-dən bal sifarişi: WhatsApp və telefon +994 50 300 74 30. Ağstafa rayonu, Qarayazı meşəsi. Adətən bir neçə dəqiqəyə cavab veririk.', h1: 'Bizə yazın', lead: 'Sifariş və sual üçün ən sürətli yol WhatsApp-⁠dır. Sizə uyğun məhsulu seçməyə kömək edərik.', phone: 'Telefon', address: 'Ünvan', social: 'Sosial şəbəkələr',
+    how: { title: 'Necə sifariş verilir?', steps: [['Məhsulu seçin', 'Qiyməti və çəkisi yanında yazılıb.'], ['Mesajı göndərin', 'WhatsApp hazır mətnlə açılır, istəsəniz dəyişin.'], ['Cavabımızı oxuyun', 'Adətən bir neçə dəqiqəyə yazırıq, qalanını yazışmada dəqiqləşdiririk.']] } },
+  lost: { title: 'Səhifə tapılmadı', h1: 'Bu pətək boşdur', text: 'Axtardığınız səhifə yoxdur və ya köçürülüb.', back: 'Ana səhifəyə qayıt' },
+};

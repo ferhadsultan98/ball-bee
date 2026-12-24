@@ -1,0 +1,145 @@
+/* BalBee. The logo's scalloped edge, the honey's own colours, and light that comes in through a window. */
+@font-face { font-family: 'Balbee Head'; src: url('/fonts/commissioner-head-latin.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: 'Balbee Head'; src: url('/fonts/commissioner-head-latin-ext.woff2') format('woff2'); font-weight: 600 800; font-display: swap; unicode-range: U+18F, U+259, U+11E, U+11F, U+130, U+15E, U+15F, U+20BC; }
+@font-face { font-family: 'Balbee Head'; src: url('/fonts/commissioner-head-cyrillic.woff2') format('woff2'); font-weight: 600 800; font-display: swap; unicode-range: U+401, U+410-44F, U+451; }
+@font-face { font-family: 'Balbee Text'; src: url('/fonts/commissioner-text-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Balbee Text'; src: url('/fonts/commissioner-text-latin-ext.woff2') format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+18F, U+259, U+11E, U+11F, U+130, U+15E, U+15F, U+20BC; }
+@font-face { font-family: 'Balbee Text'; src: url('/fonts/commissioner-text-cyrillic.woff2') format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+401, U+410-44F, U+451; }
+
+:root {
+  --ink: #1c1408;
+  --ink-2: #3f3220;
+  --muted: #655539;
+  --line: rgb(28 20 8 / 0.12);
+  --paper: #fffdf7;
+  --honey-1: #f9cf5f;
+  --honey-2: #f5b52e;
+  --honey-3: #e9a10b;
+  --amber: #8f4c06;
+  --page: linear-gradient(135deg, #fff8e1 0%, #fff3e0 100%);
+  --honey: linear-gradient(140deg, #f9cf5f 0%, #f5b52e 55%, #e9a10b 100%);
+  --honey-light: linear-gradient(160deg, #f9cf5f, #f5b52e);
+  --plate: radial-gradient(70% 60% at 50% 45%, #fff 0%, #fff6dc 55%, #fbe9c6 100%);
+  --icon-fill: #f7c244;
+
+  --head: 'Balbee Head', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --text: 'Balbee Text', 'Trebuchet MS', 'Segoe UI', sans-serif;
+
+  --gutter: clamp(1.125rem, 4.4vw, 4.5rem);
+  --wrap: 84rem;
+  --r: 1.75rem;
+  --r-s: 1.125rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-flow: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.2, 1);
+
+  /* The upper edge of a pool of honey: one long, uneven swell. */
+  --swell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 26C110 8 210 2 340 14S560 52 700 46 930 6 1040 10 1150 32 1200 26V60H0Z'/%3E%3C/svg%3E");
+  /* The same swell, upright: honey that meets a picture at its side. */
+  --swell-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 1200' preserveAspectRatio='none'%3E%3Cpath d='M26 0C8 110 2 210 14 340S52 560 46 700 6 930 10 1040 32 1150 26 1200H60V0Z'/%3E%3C/svg%3E");
+  /* The lower edge of a picture, and honey running down from an edge (a tile that repeats sideways). */
+  --swell-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V34C1100 52 1000 58 870 46S640 8 500 14 270 54 160 50 50 28 0 34Z'/%3E%3C/svg%3E");
+  --runs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'%3E%3Cpath d='M0 0H1200V40H1101C1071 40 1057 52 1052 84L1051 82C1052 94 1057 100 1057 113A17 17 0 0 1 1023 113C1023 100 1028 94 1029 82L1028 84C1023 52 1009 40 979 40H856C826 40 812 52 806 84L804 144C805 156 812 162 812 170A22 22 0 0 1 768 170C768 162 775 156 776 144L774 84C768 52 754 40 724 40H619C589 40 575 52 571 84L569 66C570 78 575 84 575 99A15 15 0 0 1 545 99C545 84 550 78 551 66L549 84C545 52 531 40 501 40H314C284 40 270 52 264 84L262 122C264 134 270 140 270 150A20 20 0 0 1 230 150C230 140 236 134 238 122L236 84C230 52 216 40 186 40H0Z'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { font-family: var(--text); color: var(--ink); background: #fff6e1; font-synthesis: none; -webkit-text-size-adjust: 100%; scroll-padding-top: 7rem; accent-color: var(--honey-3); }
+body { font-size: 1.0625rem; line-height: 1.55; font-weight: 420; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+/* The page's gradient stays with the window, so it never stretches with a long page. */
+body::before { content: ''; position: fixed; z-index: -1; inset: 0; background: var(--page); }
+img, video, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+a { color: inherit; }
+ul, ol, dl { list-style: none; padding: 0; }
+p { text-wrap: pretty; }
+::selection { background: var(--honey-1); color: var(--ink); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.skip { position: fixed; z-index: 90; top: 0.75rem; left: 0.75rem; padding: 0.75rem 1.25rem; border-radius: 99px; background: var(--ink); color: #fff; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ------------------------------------------------------------ scrollbars: one look, set here only */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 14px; height: 14px; }
+  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 4px solid transparent; border-radius: 99px; background: #dfa032 content-box; }
+}
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: #dfa032 transparent; } }
+/* The page's own bar is a thread of honey (scripts/scrollbar.js); the native one steps aside for it. */
+html.has-rail { scrollbar-width: none; }
+html.has-rail::-webkit-scrollbar { display: none; }
+.rail { position: fixed; z-index: 70; inset: 0 0 0 auto; width: 20px; touch-action: none; }
+.rail__thread { position: absolute; right: 8px; top: 0; width: 3px; height: 100%; border-radius: 0 0 9px 9px; background: linear-gradient(90deg, #f9cf5f, #e9a10b); transform-origin: 50% 0; }
+.rail__drop { position: absolute; right: 3.5px; top: 0; width: 12px; height: 56px; }
+.rail__drop::before { content: ''; position: absolute; inset: 0; border-radius: 6px 6px 7px 7px / 40px 40px 9px 9px; background: linear-gradient(100deg, #fbdc85, #f0a81c 60%, #d98a06); transition: scale 200ms var(--ease-out); transform-origin: 50% 0; }
+.rail:hover .rail__drop::before, .rail.is-held .rail__drop::before { scale: 1.3 1.06; }
+
+/* ------------------------------------------------------------ type */
+h1, h2, h3, .head-font { font-family: var(--head); font-weight: 760; text-wrap: balance; }
+.h1 { font-size: clamp(2.5rem, 1.2rem + 5.4vw, 6.5rem); line-height: 0.98; letter-spacing: -0.03em; }
+.h2 { font-size: clamp(2rem, 1.15rem + 3.4vw, 4.25rem); line-height: 1.03; letter-spacing: -0.026em; }
+.h3 { font-size: clamp(1.375rem, 1.15rem + 0.9vw, 2rem); line-height: 1.12; letter-spacing: -0.015em; }
+.lead { font-size: clamp(1.0938rem, 1rem + 0.45vw, 1.375rem); line-height: 1.5; color: var(--ink-2); max-width: 36ch; }
+.price { font-family: var(--head); font-weight: 760; font-feature-settings: 'tnum'; white-space: nowrap; }
+
+/* Headings rise word by word like something slowly surfacing; without scripts they are plain text. */
+.js [data-words] .w { display: inline-block; opacity: 0; translate: 0 0.5em; transition: opacity 600ms var(--ease-out), translate 1000ms var(--ease-flow); transition-delay: calc(var(--w) * 60ms); }
+.js [data-words].is-in .w { opacity: 1; translate: none; }
+.js [data-rise] { opacity: 0; translate: 0 1.25rem; transition: opacity 600ms var(--ease-out), translate 900ms var(--ease-flow); transition-delay: var(--d, 0ms); }
+.js [data-rise].is-in { opacity: 1; translate: none; }
+
+/* ------------------------------------------------------------ buttons */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.5rem; padding: 0.75rem 1.625rem; border-radius: 99px; font-weight: 640; line-height: 1.15; text-align: center; text-decoration: none; background: #fff; color: var(--ink); isolation: isolate; overflow: clip; transition: scale 140ms var(--ease-out), background-color 160ms var(--ease-out); }
+.btn:active { scale: 0.97; }
+.btn .icon { flex: none; width: 1.5rem; height: 1.5rem; }
+.btn--honey { background: var(--honey); --icon-fill: rgb(255 255 255 / 0.55); }
+/* On hover a lighter honey runs down over the button. */
+.btn--honey::before { content: ''; position: absolute; z-index: -1; inset: -30% -4% -10%; background: linear-gradient(170deg, #ffe08a, #f9c545); border-radius: 0 0 50% 50% / 0 0 30% 30%; translate: 0 -112%; transition: translate 520ms var(--ease-flow); }
+.btn--ink { background: var(--ink); color: #fff8e6; --icon-fill: #6a4a12; }
+.btn--small { min-height: 2.875rem; padding: 0.5rem 1.25rem; font-size: 0.9688rem; }
+.round { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; color: var(--ink); transition: background-color 160ms var(--ease-out), scale 140ms var(--ease-out); }
+.round:active { scale: 0.95; }
+.round .icon { width: 1.375rem; height: 1.375rem; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--honey:hover::before { translate: none; }
+  .btn:not(.btn--honey, .btn--ink):hover, .round:hover { background: #ffefc4; }
+  .btn--ink:hover { background: #38290f; }
+}
+[data-stopper] .i-play, [data-stopper].is-stopped .i-pause { display: none; }
+[data-stopper].is-stopped .i-play { display: block; }
+
+.link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 640; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; text-decoration-color: var(--honey-2); transition: text-decoration-color 160ms var(--ease-out); }
+.link .icon { width: 1.125rem; height: 1.125rem; transition: translate 260ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: var(--ink); } .link:hover .icon { translate: 0.25rem 0; } }
+
+/* ------------------------------------------------------------ logo */
+.logo { overflow: visible; }
+@keyframes rim { from { opacity: 0; transform: rotate(-60deg) scale(0.86); } 30% { opacity: 1; } to { transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes letter { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes hover-bee { 0%, 100% { transform: none; } 30% { transform: translate(5px, -7px) rotate(2deg); } 65% { transform: translate(-4px, -3px) rotate(-1.5deg); } }
+.logo :is(.logo__cell, .logo__star, .logo__letter, .logo__headmask) { transform-box: fill-box; transform-origin: 50% 50%; }
+.logo__rim { transform-origin: 250px 250px; }
+.logo__bee { transform-origin: 230px 230px; }
+.logo--draw .logo__rim { animation: rim 1100ms var(--ease-flow) both; }
+.logo--draw .logo__cell { animation: pop 520ms var(--ease-flow) both 260ms; }
+.logo--draw .logo__cell:nth-child(2) { animation-delay: 350ms; }
+.logo--draw .logo__cell:nth-child(3) { animation-delay: 440ms; }
+.logo--draw .logo__pen { stroke-dasharray: 1; animation: pen 1050ms var(--ease-move) both 420ms; }
+.logo--draw .logo__headmask { animation: pop 300ms var(--ease-out) both 420ms; }
+.logo--draw .logo__letter { animation: letter 560ms var(--ease-flow) both calc(760ms + var(--n) * 55ms); }
+.logo--draw .logo__star { animation: pop 420ms var(--ease-flow) both calc(1080ms + var(--n) * 50ms); }
+.logo--wait :is(.logo__rim, .logo__cells, .logo__bee, .logo__word, .logo__stars) { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { a:hover > .logo .logo__bee { animation: hover-bee 900ms var(--ease-move); } a:hover > .logo .logo__rim { rotate: 30deg; } }
+.logo__rim { transition: rotate 900ms var(--ease-flow); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

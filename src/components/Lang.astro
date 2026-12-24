@@ -1,0 +1,11 @@
+---
+// One button with the language you are reading in; the list opens from it. Works without JavaScript too.
+import Icon from './Icon.astro';
+import { LANGS, copy } from '../content/index.js';
+const { lang, path, class: cls } = Astro.props;
+const NAME = { az: 'Azərbaycanca', en: 'English', ru: 'Русский' };
+---
+<details class:list={['lang', cls]} data-lang>
+  <summary aria-label={`${copy[lang].nav.langs}: ${NAME[lang]}`}><Icon name="globe" />{lang.toUpperCase()}<Icon name="down" class="lang__caret" /></summary>
+  <ul>{LANGS.map((l) => <li><a href={path[l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{NAME[l]}{l === lang && <Icon name="check" />}</a></li>)}</ul>
+</details>

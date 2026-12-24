@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Lang from './Lang.astro';
+import { FACEBOOK, INSTAGRAM, PHONE, PHONE_LABEL, copy, url, wa } from '../content/index.js';
+// order: on a product's page the order button already names that product.
+const { lang, path, here, order } = Astro.props;
+const t = copy[lang];
+const say = wa(order ?? copy[lang].hello);
+const pages = ['products', 'about', 'learn', 'gallery', 'blog', 'contact'];
+---
+<header class="head" data-head>
+  <div class="head__bar">
+    <a class="head__logo" href={url(lang)} aria-label={`BalBee: ${t.nav.home}`} aria-current={here === 'home' ? 'page' : undefined}><Logo /></a>
+    <nav class="head__nav" aria-label={t.nav.label}>
+      <ul>{pages.map((k) => <li><a href={url(lang, k)} aria-current={here === k ? 'page' : undefined}>{t.nav[k]}</a></li>)}</ul>
+    </nav>
+    <div class="head__end">
+      <Lang lang={lang} path={path} class="lang--end" />
+      <a class="btn btn--honey btn--small" href={say} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.nav.order}</a>
+      <button class="head__menu" type="button" data-menu-open aria-haspopup="dialog" aria-label={t.nav.open}><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" data-menu aria-label={t.nav.label}>
+  <div class="menu__honey"></div>
+  <div class="menu__in">
+    <div class="menu__top">
+      <Lang lang={lang} path={path} />
+      <button class="round" type="button" data-menu-close aria-label={t.nav.close}><Icon name="close" /></button>
+    </div>
+    <nav aria-label={t.nav.label}>
+      <ul class="menu__main">
+        <li><a href={url(lang)} aria-current={here === 'home' ? 'page' : undefined}>{t.nav.home}</a></li>
+        {pages.map((k) => <li><a href={url(lang, k)} aria-current={here === k ? 'page' : undefined}>{t.nav[k]}</a></li>)}
+      </ul>
+    </nav>
+    <div class="menu__foot">
+      <a class="btn btn--ink" href={say} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.ui.write}</a>
+      <a class="btn" href={`tel:${PHONE}`}><Icon name="phone" />{PHONE_LABEL}</a>
+      <div class="menu__social"><a class="round" href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a><a class="round" href={FACEBOOK} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a></div>
+    </div>
+  </div>
+</dialog>

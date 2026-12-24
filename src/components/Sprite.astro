@@ -1,0 +1,5 @@
+---
+// The logo's outlines, once per page: every logo on the page is drawn from these.
+import L from '../data/logo.json';
+---
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>{Object.entries(L).map(([k, d]) => <path id={`logo-${k}`} fill-rule="evenodd" d={d} />)}</defs></svg>

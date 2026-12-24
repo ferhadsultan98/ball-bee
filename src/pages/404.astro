@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy, everywhere, url } from '../content/index.js';
+const t = copy.az;
+---
+<Base lang="az" title={`${t.lost.title} | BalBee`} description={t.lost.text} path={everywhere()} hidden>
+  <div class="wrap lost"><h1 class="h1" data-lost="h1">{t.lost.h1}</h1><p class="lead" data-lost="text">{t.lost.text}</p><a class="btn btn--honey" data-lost="back" href={url('az')}>{t.lost.back}</a></div>
+  <script is:inline define:vars={{ words: { en: copy.en.lost, ru: copy.ru.lost } }}>
+    var l = location.pathname.split('/')[1];
+    if (words[l]) { document.documentElement.lang = l; document.querySelectorAll('[data-lost]').forEach(function (e) { e.textContent = words[l][e.dataset.lost]; if (e.href) e.href = '/' + l; }); }
+  </script>
+</Base>

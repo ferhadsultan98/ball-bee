@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Top from '../../components/Top.astro';
+import Icon from '../../components/Icon.astro';
+import Vow from '../../components/Vow.astro';
+import Flora from '../../components/Flora.astro';
+import Visit from '../../components/Visit.astro';
+import sizes from '../../data/photos.json';
+import { LANGS, copy, everywhere, url } from '../../content/index.js';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const c = copy[lang];
+const t = c.about;
+const place = c.home.place;
+const pic = (n) => ({ src: `/media/photo/g${n}.webp`, w: sizes[`g${n}`][0], h: sizes[`g${n}`][1] });
+const shown = [{ photo: pic(4), alt: c.gallery.alts[3], deep: '40%' }, { photo: pic(7), alt: c.gallery.alts[6], deep: '47%' }, { film: 'jar', deep: '54%' }];
+---
+<Base lang={lang} title={t.title} description={t.description} path={everywhere('about')} here="about" kind="AboutPage" image="/og/about.jpg" trail={[[c.nav.about, url(lang, 'about')]]}>
+  <Top lang={lang} h1={t.h1} lead={t.lead} film="river" />
+  <section class="strip" data-strip>
+    <div class="strip__head wrap"><h2 class="h2" data-words>{place.title}</h2><p class="lead">{place.text}</p></div>
+    <ul tabindex="0" aria-label={place.title}>{[2, 3, 5, 8, 6, 9].map((n) => { const [w, h] = sizes[`g${n}`]; return <li style={`--w:${w / h}`}><img src={`/media/photo/g${n}.webp`} width={w} height={h} alt={c.gallery.alts[n - 1]} loading="lazy" draggable="false" /></li>; })}</ul>
+    <div class="strip__bar wrap"><a class="link" href={url(lang, 'gallery')}>{place.more}<Icon name="arrow" /></a><span><button class="round" type="button" data-back aria-label={c.ui.prev}><Icon name="prev" /></button><button class="round" type="button" data-on aria-label={c.ui.next}><Icon name="next" /></button></span></div>
+  </section>
+  <section class="story">
+    <img src="/media/photo/g1.webp" width="1600" height="1200" alt={c.gallery.alts[0]} loading="lazy" />
+    <div><h2 class="h2">{t.story.title}</h2>{t.story.text.map((x) => <p>{x}</p>)}<p>{t.label}</p></div>
+  </section>
+  <Flora lang={lang} />
+  <section class="vows"><h2 class="h2 wrap" data-words>{t.values.title}</h2><ul>{t.values.items.map((v, i) => <Vow word={v.t} text={v.d} {...shown[i]} />)}</ul></section>
+  <Visit lang={lang} />
+</Base>

@@ -1,0 +1,8 @@
+---
+// The newest post, large: a picture beside a pool of honey with the title.
+import Icon from './Icon.astro';
+import { POSTS, copy, day, post } from '../content/index.js';
+const { lang, flip = false, eager = false } = Astro.props;
+const p = post(lang, POSTS[0]);
+---
+<a class:list={['post', { 'post--flip': flip }]} href={p.href}><img src={p.pic} width={p.w} height={p.h} alt="" loading={eager ? 'eager' : 'lazy'} /><span class="post__pool"><span class="post__from">{day(lang, p.date)}, {p.min} {copy[lang].blog.min}</span><span><strong class="h2 head-font">{p.t}</strong><span class="lead">{p.excerpt}</span></span><span class="door__go"><Icon name="arrow" /></span></span></a>

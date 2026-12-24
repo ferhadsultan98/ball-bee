@@ -1,0 +1,11 @@
+---
+// The four short texts about honey as a list to choose from; a film wakes under the pointer.
+import Icon from './Icon.astro';
+import { FILM, TOPICS, copy, url } from '../content/index.js';
+const { lang } = Astro.props;
+const c = copy[lang];
+---
+<section class="reads wrap">
+  <h2 class="h2" data-words>{c.more.reads}</h2>
+  <ul>{TOPICS.map((k) => <li><a href={url(lang, 'learn', k)} data-door><span class="reads__film"><video data-film={FILM[k]} data-poster={`/media/film/${FILM[k]}-w.webp`} data-small muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><span class="reads__text"><strong class="head-font">{c.learn[k].t}</strong><span>{c.learn[k].lead}</span></span><Icon name="arrow" /></a></li>)}</ul>
+</section>

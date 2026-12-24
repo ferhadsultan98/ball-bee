@@ -1,0 +1,7 @@
+---
+// Three jars, each filled as far as the standard's limit reaches on a scale from 0 to 100.
+const { norms, levels = [20, 60, 5] } = Astro.props;
+---
+<figure class="norms"><figcaption>{norms.title}</figcaption>
+  <ul>{norms.list.map(([k, v], i) => <li><i style={`--fill:${levels[i]}%`} aria-hidden="true"></i><b class="head-font">{k}</b><span>{v.replace(/(\d) (?=qram|g\b|г)/g, '$1\u00a0')}</span></li>)}</ul>
+</figure>

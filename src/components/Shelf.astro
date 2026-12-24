@@ -1,0 +1,15 @@
+---
+// Six tall windows; the one you point at opens wider.
+import Art from './Art.astro';
+import { PRODUCTS, product, url } from '../content/index.js';
+const { lang } = Astro.props;
+const row = ['petek', 'mese-cemen', 'zabrus', 'dag', 'perqa', 'tozcuq'].map((k) => product(lang, PRODUCTS.find((p) => p.key === k)));
+---
+<ul class="shelf">{row.map((p) => (
+  <li><a href={url(lang, 'products', p.slug)}>
+    <Art item={p} />
+    <span class="shelf__name head-font">{p.name}</span>
+    <span class="shelf__price"><b class="price">{p.price} ₼</b> {p.size}</span>
+    <span class="shelf__short"><span>{p.short}</span></span>
+  </a></li>
+))}</ul>

@@ -1,0 +1,50 @@
+---
+// The brand's own logo, redrawn from its picture part by part (tools/logo-masks.py, tools/logo.mjs).
+// Nothing in it is new: only the parts can move. The outlines stand once on the page, in Sprite.astro.
+const { class: cls = '', title } = Astro.props;
+const star = (cx) => {
+  const p = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 7.4 : 19.4;
+    const a = (i * Math.PI) / 5 - Math.PI / 2;
+    p.push(`${(cx + r * Math.cos(a)).toFixed(2)} ${(369.6 + r * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${p.join('L')}Z`;
+};
+// The pen that draws the bee: down the back of its body and round the two loops of its flight.
+const FLIGHT = 'M279 282 C262 266 236 262 214 250 C192 236 184 206 185 172 C187 140 204 110 230 109 C252 109 252 140 245 158 C238 174 220 182 214 170 C209 154 226 140 238 141 C256 144 262 176 254 190 C248 202 238 204 226 200';
+const id = Math.random().toString(36).slice(2, 8);
+---
+<svg class:list={['logo', cls]} viewBox="0 0 500 500" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+  <mask id={`fly-${id}`} maskUnits="userSpaceOnUse" x="110" y="90" width="190" height="210">
+    <path class="logo__pen" d={FLIGHT} fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
+    <circle class="logo__headmask" cx="150" cy="168" r="38" fill="#fff" />
+  </mask>
+  <g class="logo__rim">
+    <circle cx="250" cy="250" r="228" fill="#fff8e6" />
+    <use href="#logo-badge" fill="#f8a51b" />
+    <use href="#logo-stitch" class="logo__stitch" fill="#9c6a1c" />
+  </g>
+  <g class="logo__cells">
+    <g class="logo__cell">
+      <path fill="#fcc419" d="M130 182.500 158.250 198.750V231.250L130 247.500 101.750 231.250V198.750Z" />
+      <path fill="#dab12a" d="M130 191.250 155 204.500V233L130 247.500 105 233V204.500Z" />
+    </g>
+    <path class="logo__cell" fill="#fcc419" d="M96.750 238.750 125 255 124.500 257 101 244.200 77 257.500V285L101 298.600 125 286.200V288.300L96.750 303.750 68.250 287.500V255Z" />
+    <g class="logo__cell">
+      <path fill="#fcc419" d="M164.250 238.750 192.500 255V287.500L164.250 303.750 136 287.500V255Z" />
+      <path fill="#dab12a" d="M164.250 238.750 192.500 255V287.500L164.250 303.750Z" />
+    </g>
+  </g>
+  <g class="logo__bee" mask={`url(#fly-${id})`}>
+    <use href="#logo-gold" fill="#f6bd17" />
+    <use href="#logo-ink" fill="#231f20" />
+  </g>
+  <g class="logo__word">
+    {['l0', 'l1', 'l2'].map((k, i) => <use href={`#logo-${k}`} class="logo__letter" style={`--n:${i}`} fill="#fcc42c" />)}
+    {['m0', 'm1', 'm2'].map((k, i) => <use href={`#logo-${k}`} class="logo__letter" style={`--n:${i + 3}`} fill="#c86b28" />)}
+  </g>
+  <g class="logo__stars" fill="#f8a51b">
+    {[156.75, 203.75, 250.75, 297.5, 341.75].map((x, i) => <path class="logo__star" style={`--n:${i}`} d={star(x)} />)}
+  </g>
+</svg>

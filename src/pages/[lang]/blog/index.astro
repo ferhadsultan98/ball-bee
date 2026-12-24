@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Top from '../../../components/Top.astro';
+import Lead from '../../../components/Lead.astro';
+import Notes from '../../../components/Notes.astro';
+import Reads from '../../../components/Reads.astro';
+import { LANGS, POSTS, copy, everywhere, url } from '../../../content/index.js';
+import { blogLd } from '../../../data/ld.js';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const c = copy[lang];
+const t = c.blog;
+---
+<Base lang={lang} title={`${t.title} | BalBee`} description={t.description} path={everywhere('blog')} here="blog" kind="CollectionPage" trail={[[c.nav.blog, url(lang, 'blog')]]} data={[blogLd(lang)]}>
+  <Top lang={lang} h1={t.h1} lead={t.lead} kind="pour" film="bees" />
+  <div class="wrap"><Lead lang={lang} eager /></div>
+  <Notes lang={lang} not={POSTS[0].key} />
+  <Reads lang={lang} />
+</Base>

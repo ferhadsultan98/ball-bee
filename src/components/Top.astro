@@ -1,0 +1,20 @@
+---
+// How the inner pages open. film: the title lies on the picture; side: honey stands beside the picture;
+// pour: honey runs from the header over the title and on to what follows.
+import Film from './Film.astro';
+import Icon from './Icon.astro';
+import { copy } from '../content/index.js';
+const { lang, h1, lead, kind = 'film', film, still, at = '50% 50%', flip = false } = Astro.props;
+const t = copy[lang];
+---
+<section class:list={['top', `top--${kind}`, { 'top--flip': flip }]} data-top data-band={kind === 'pour' ? '' : undefined} style={`--at:${at}`}>
+  {kind === 'pour' && <canvas class="top__honey" aria-hidden="true"></canvas>}
+  {(film || still) && <div class="top__film"><Film film={film} wide={still ? `/media/photo/${still}-w.webp` : `/media/film/${film}-w.webp`} still={still && `/media/photo/${still}-t.webp`} /></div>}
+  <div class="top__text" data-top-text>
+    <slot name="above" />
+    <h1 class="top__h1">{h1}</h1>
+    <p class="lead">{lead}</p>
+    <slot />
+  </div>
+  {(film || still) && <button class="round top__stop" type="button" data-stopper data-pause={t.ui.pause} data-play={t.ui.play} aria-label={t.ui.pause}><Icon name="pause" class="i-pause" /><Icon name="play" class="i-play" /></button>}
+</section>
