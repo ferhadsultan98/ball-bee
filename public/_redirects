@@ -1,7 +1,7 @@
 # Netlify rules: the old site's behaviour, kept
-/  /en  302  Language=en
-/  /ru  302  Language=ru
-/  /az  302
+/  /en  302!  Language=en
+/  /ru  302!  Language=ru
+/  /az  302!
 /products    /az/products     301
 /products/*  /az/products/:splat  301
 /about       /az/about        301
