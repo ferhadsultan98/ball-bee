@@ -5,7 +5,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; retur
 const plain = (s) => s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const strings = (o, at = '') => typeof o === 'string' ? [[at, o]] : o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => strings(v, at ? `${at}.${k}` : k)) : [];
 for (const l of ['az', 'en', 'ru']) {
-  const raw = walk('tools/out/pages').filter((f) => f.startsWith(`tools/out/pages/${l}`) && f.endsWith('.html')).concat('dist/client/404.html').map((f) => readFileSync(f, 'utf8')).join(' ');
+  const raw = walk('tools/out/pages').filter((f) => f.startsWith(`tools/out/pages/${l}`) && f.endsWith('.html')).map((f) => readFileSync(f, 'utf8')).join(' ');
   const tight = (s) => s.replace(/\s+/g, ''); const text = tight(plain(raw)); const tags = raw.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   const gone = strings(copy[l]).filter(([, s]) => !text.includes(tight(words(s))) && !tags.includes(s));
   console.log(`${l}: ${strings(copy[l]).length} texts, on no page: ${gone.map(([k, s]) => `${k} = ${s.slice(0, 60)}`).join(' | ') || 'none'}`);

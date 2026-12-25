@@ -26,6 +26,7 @@ export const onRequest = async (context, next) => {
     headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
     headers.set('Netlify-CDN-Cache-Control', whole ? 'public, durable, s-maxage=300, stale-while-revalidate=86400' : 'public, s-maxage=20');
     headers.set('Netlify-Cache-Tag', 'site');
+    headers.set('X-Made', new Date().toISOString());
   }
   return new Response(body, { status: answer.status, headers });
 };
