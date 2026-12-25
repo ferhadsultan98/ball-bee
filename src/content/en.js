@@ -272,7 +272,7 @@ export default {
     visit: 'Where we are',
     reads: 'Short reads about honey',
     pick: { title: 'What would you like to order?', text: 'Choose a product and WhatsApp opens with the message ready. You can change it before you send it.' },
-    album: { apiary: 'The apiary', comb: 'The frame', jars: 'The jars', close: 'Up close', closeNote: 'These three films are stock footage. The photos on this page are our own.', follow: 'Follow us on Instagram' },
+    album: { fresh: 'New photos', apiary: 'The apiary', comb: 'The frame', jars: 'The jars', close: 'Up close', closeNote: 'These three films are stock footage. The photos on this page are our own.', follow: 'Follow us on Instagram' },
   },
 
   contact: { title: 'Contact and orders: BalBee, Aghstafa', description: 'Order honey from BalBee: WhatsApp and phone +994 50 300 74 30. Garayazi forest, Aghstafa district, Azerbaijan. We usually reply within a few minutes.', h1: 'Write to us', lead: 'WhatsApp is the quickest way to order or ask a question. We’ll help you choose the right product.', phone: 'Phone', address: 'Address', social: 'Social media',

@@ -3,7 +3,7 @@
 import { POSTS, copy, day, post } from '../content/index.js';
 const { lang, not, title = false } = Astro.props;
 const t = copy[lang].blog;
-const list = POSTS.filter((p) => p.key !== not).map((p) => post(lang, p));
+const list = POSTS.filter((p) => p.key !== not).slice(0, 4).map((p) => post(lang, p));
 ---
 <section class="notes wrap">
   {title && <h2 class="h2" data-words>{t.other}</h2>}

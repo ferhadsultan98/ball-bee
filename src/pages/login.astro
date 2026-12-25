@@ -1,0 +1,35 @@
+---
+import Panel from '../layouts/Panel.astro';
+import Logo from '../components/Logo.astro';
+export const prerender = true;
+---
+<Panel title="Panelə giriş | BalBee">
+  <main class="gate">
+    <div class="gate__film" aria-hidden="true"><video data-film="gold" poster="/media/film/gold-w.webp" muted loop playsinline preload="none" tabindex="-1"></video></div>
+    <div class="gate__side">
+      <a class="gate__logo" href="/az" aria-label="BalBee saytına qayıt"><Logo /></a>
+      <form class="gate__form" data-gate>
+        <h1 class="h2">Panelə giriş</h1>
+        <label class="field"><span>İstifadəçi adı</span><input name="name" autocomplete="username" autocapitalize="none" spellcheck="false" required /></label>
+        <label class="field"><span>Şifrə</span><input name="pass" type="password" autocomplete="current-password" required /></label>
+        <p class="gate__no" role="alert" data-no></p>
+        <button class="btn btn--honey" type="submit">Daxil ol</button>
+      </form>
+      <a class="link" href="/az">Sayta qayıt</a>
+    </div>
+  </main>
+  <script>
+    import { GATE } from '../data/db.js';
+    import { $, film, calm, saving } from '../scripts/dom.js';
+    if (!calm && !saving) film($('[data-film]'))(true);
+    const form = $('[data-gate]'); const no = $('[data-no]'); const go = $('button', form);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); no.textContent = ''; go.disabled = true;
+      const code = new TextEncoder();
+      const key = await crypto.subtle.importKey('raw', code.encode(`${form.name.value.trim()}\n${form.pass.value}`), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: code.encode('balbee-panel'), iterations: 300000 }, key, 256);
+      if ([...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join('') === GATE) { localStorage.isAuthenticated = 'true'; location.assign('/bee'); return; }
+      no.textContent = 'Yanlış istifadəçi adı və ya şifrə'; go.disabled = false; form.pass.select();
+    });
+  </script>
+</Panel>

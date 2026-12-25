@@ -4,7 +4,6 @@ import Top from '../../components/Top.astro';
 import Icon from '../../components/Icon.astro';
 import Pick from '../../components/Pick.astro';
 import { FACEBOOK, INSTAGRAM, LANGS, MAP, PHONE, PHONE_LABEL, copy, everywhere, url, wa } from '../../content/index.js';
-export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const c = copy[lang];
 const t = c.contact;

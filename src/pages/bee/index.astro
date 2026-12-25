@@ -1,0 +1,23 @@
+---
+import Panel from '../../layouts/Panel.astro';
+import Logo from '../../components/Logo.astro';
+export const prerender = true;
+const files = import.meta.glob('/node_modules/@phosphor-icons/core/assets/{duotone,bold}/{jar,images,article,users-three,sign-out,plus,trash,x,check,camera,magnifying-glass,arrow-up-right,caret-left,caret-right,text-b,text-italic,text-underline,text-h-two,text-h-three,quotes,list-bullets,list-numbers,link,image,device-mobile,desktop}{-duotone,-bold}.svg', { query: '?raw', import: 'default', eager: true });
+const TONE = ['jar', 'images', 'article', 'users-three', 'camera', 'device-mobile', 'desktop'];
+const icons = [...new Set(Object.keys(files).map((f) => f.split('/').pop().replace(/-(duotone|bold)\.svg$/, '')))].map((n) => { const set = TONE.includes(n) ? 'duotone' : 'bold'; return [n, files[`/node_modules/@phosphor-icons/core/assets/${set}/${n}-${set}.svg`].replace(/^.*?<svg[^>]*>/s, '').replace('</svg>', '').replace(/ opacity="0\.2"/g, ' fill="var(--icon-fill)"')]; });
+const tabs = [['products', 'Məhsullar', 'jar'], ['gallery', 'Qalereya', 'images'], ['blog', 'Bloq', 'article'], ['visitors', 'Ziyarətçilər', 'users-three']];
+---
+<Panel title="BalBee paneli" guard>
+  <svg width="0" height="0" class="sprite" aria-hidden="true"><defs>{icons.map(([n, d]) => <symbol id={`i-${n}`} viewBox="0 0 256 256" set:html={d} />)}</defs></svg>
+  <header class="top">
+    <div class="top__bar">
+      <a class="top__logo" href="#products" aria-label="BalBee paneli"><Logo /></a>
+      <nav class="tabs" aria-label="Bölmələr">{tabs.map(([k, t, i]) => <a href={`#${k}`} data-tab={k}><svg class="icon" aria-hidden="true"><use href={`#i-${i}`} /></svg><span>{t}</span></a>)}</nav>
+      <div class="top__end"><a class="top__site" href="/az" target="_blank" rel="noopener"><span>Sayt</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a><button type="button" class="top__out" data-out aria-label="Çıxış"><span>Çıxış</span><svg class="icon" aria-hidden="true"><use href="#i-sign-out" /></svg></button></div>
+    </div>
+  </header>
+  <main id="main" class="room" data-room tabindex="-1"><noscript><p class="wrap">Panel üçün brauzerdə JavaScript açıq olmalıdır.</p></noscript></main>
+  <dialog class="sheet" data-sheet></dialog>
+  <div class="toast" data-toast role="status"></div>
+  <script>import '../../scripts/panel.js';</script>
+</Panel>

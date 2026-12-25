@@ -6,7 +6,6 @@ import Notes from '../../../components/Notes.astro';
 import Reads from '../../../components/Reads.astro';
 import { LANGS, POSTS, copy, everywhere, url } from '../../../content/index.js';
 import { blogLd } from '../../../data/ld.js';
-export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const c = copy[lang];
 const t = c.blog;

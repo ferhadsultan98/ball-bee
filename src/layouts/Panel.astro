@@ -1,0 +1,21 @@
+---
+// The frame of the panel's pages (/login, /bee): the site's own look without its menu and footer.
+import '../styles/base.css';
+import '../styles/panel.css';
+import Sprite from '../components/Sprite.astro';
+const { title, guard = false } = Astro.props;
+---
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#fff8e1" />
+    {['head-latin', 'text-latin', 'head-latin-ext', 'text-latin-ext'].map((f) => <link rel="preload" href={`/fonts/commissioner-${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {guard && <script is:inline>try { if (localStorage.isAuthenticated !== 'true') location.replace('/login'); } catch (e) { location.replace('/login'); }</script>}
+  </head>
+  <body class="panel"><Sprite /><slot /></body>
+</html>

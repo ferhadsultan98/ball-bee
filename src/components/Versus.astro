@@ -3,10 +3,11 @@
 import Art from './Art.astro';
 import { PRODUCTS, product, url } from '../content/index.js';
 const { lang, table } = Astro.props;
-const list = table.head.map((k) => product(lang, PRODUCTS.find((p) => p.key === k)));
+const kept = table.head.map((k, i) => [PRODUCTS.find((p) => p.key === k), i]).filter(([p]) => p);
+const list = kept.map(([p]) => product(lang, p));
 ---
 <div class="abreast wrap"><table role="table">
   <caption class="h2 head-font">{table.title}</caption>
   <thead role="rowgroup"><tr role="row"><td role="cell"></td>{list.map((p) => <th role="columnheader" scope="col"><a href={url(lang, 'products', p.slug)}><Art item={p} /><span class="h3 head-font">{p.name}</span></a></th>)}</tr></thead>
-  <tbody role="rowgroup">{table.rows.map(([k, ...cells]) => <tr role="row"><th role="rowheader" scope="row">{k}</th>{cells.map((v, i) => <td role="cell" data-of={list[i].name}>{v}</td>)}</tr>)}</tbody>
+  <tbody role="rowgroup">{table.rows.map(([k, ...all]) => [k, ...kept.map(([, i]) => all[i])]).map(([k, ...cells]) => <tr role="row"><th role="rowheader" scope="row">{k}</th>{cells.map((v, i) => <td role="cell" data-of={list[i].name}>{v}</td>)}</tr>)}</tbody>
 </table></div>

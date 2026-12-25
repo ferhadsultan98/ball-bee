@@ -271,7 +271,7 @@ export default {
     visit: 'Harada yerləşirik',
     reads: 'Bal haqqında qısa yazılar',
     pick: { title: 'Nə sifariş edirsiniz?', text: 'Məhsulu seçin, WhatsApp hazır mesajla açılacaq. Göndərməzdən əvvəl dəyişə bilərsiniz.' },
-    album: { apiary: 'Arıxana', comb: 'Çərçivə', jars: 'Bankalar', close: 'Yaxından', closeNote: 'Bu üç video stok çəkilişdir. Səhifədəki şəkillər isə bizimdir.', follow: 'Instagram-⁠da izləyin' },
+    album: { fresh: 'Yeni şəkillər', apiary: 'Arıxana', comb: 'Çərçivə', jars: 'Bankalar', close: 'Yaxından', closeNote: 'Bu üç video stok çəkilişdir. Səhifədəki şəkillər isə bizimdir.', follow: 'Instagram-⁠da izləyin' },
   },
 
   contact: { title: 'Əlaqə və sifariş: BalBee, Ağstafa', description: 'BalBee-dən bal sifarişi: WhatsApp və telefon +994 50 300 74 30. Ağstafa rayonu, Qarayazı meşəsi. Adətən bir neçə dəqiqəyə cavab veririk.', h1: 'Bizə yazın', lead: 'Sifariş və sual üçün ən sürətli yol WhatsApp-⁠dır. Sizə uyğun məhsulu seçməyə kömək edərik.', phone: 'Telefon', address: 'Ünvan', social: 'Sosial şəbəkələr',

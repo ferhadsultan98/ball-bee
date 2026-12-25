@@ -8,28 +8,29 @@ import sizes from '../../../data/photos.json';
 import Icon from '../../../components/Icon.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import Talk from '../../../components/Talk.astro';
-import { LANGS, PHONE, PRODUCTS, copy, everywhere, product, url, wa } from '../../../content/index.js';
+import { PHONE, PRODUCTS, copy, everywhere, product, url, wa } from '../../../content/index.js';
 import { faqLd, productLd } from '../../../data/ld.js';
-export const getStaticPaths = () => LANGS.flatMap((lang) => PRODUCTS.map((item) => ({ params: { lang, slug: item.slug }, props: { item } })));
 const { lang } = Astro.params;
-const { item } = Astro.props;
+const item = PRODUCTS.find((p) => p.slug === Astro.params.slug);
+if (!item) return new Response(null, { status: 404 });
 const c = copy[lang];
 const t = c.products;
 const p = product(lang, item);
 const name = p.full ?? p.name;
 const at = PRODUCTS.indexOf(item);
-const next = [1, 2, 3].map((n) => product(lang, PRODUCTS[(at + n) % PRODUCTS.length]));
+const next = [1, 2, 3].slice(0, PRODUCTS.length - 1).map((n) => product(lang, PRODUCTS[(at + n) % PRODUCTS.length]));
 const here = url(lang, 'products', p.slug);
 const faq = c.faq.items[p.key];
 // Two products only have a square picture with its own background: it rises out of the honey like a window.
-const window_ = ['zabrus', 'perqa'].includes(p.key);
-const [w, h] = sizes[p.photo];
+// So do pictures that came through the panel.
+const window_ = Boolean(p.pic) || ['zabrus', 'perqa'].includes(p.key);
+const [w, h] = p.pic ? [p.pic.w, p.pic.h] : sizes[p.photo];
 const facts = [...t.facts, ...(p.forest ? [t.forest] : [])];
 ---
-<Base lang={lang} title={`${p.title} | BalBee`} description={p.description} path={everywhere('products', p.slug)} here="products" type="product" image={`/og/${p.key}.jpg`} order={c.orderText(p)} trail={[[c.nav.products, url(lang, 'products')], [name, here]]} data={[productLd(lang, item), faqLd(here, faq)]}>
+<Base lang={lang} title={`${p.title} | BalBee`} description={p.description} path={everywhere('products', p.slug)} here="products" type="product" image={p.pic?.og ?? `/og/${p.key}.jpg`} order={c.orderText(p)} trail={[[c.nav.products, url(lang, 'products')], [name, here]]} data={[productLd(lang, item), ...(faq ? [faqLd(here, faq)] : [])]}>
   <article>
     <PageHero lang={lang} h1={name} lead={p.short} film={p.film} still={p.still} class="hero--prod">
-      <div slot="stage" class:list={['stage', `stage--${p.key}`, { 'stage--window': window_ }]}><img src={`/media/photo/${p.photo}.webp`} width={w} height={h} alt={`${name}, ${p.size}, BalBee`} fetchpriority="high" /></div>
+      <div slot="stage" class:list={['stage', `stage--${p.pic ? 'perqa' : p.key}`, { 'stage--window': window_ }]}><img src={p.pic?.src ?? `/media/photo/${p.photo}.webp`} width={w} height={h} alt={`${name}, ${p.size}, BalBee`} fetchpriority="high" /></div>
       <Crumbs slot="above" lang={lang} up="products" />
       <div class="prod__buy" data-rise style="--d:360ms">
         <p class="prod__price"><span class="price">{p.price} ₼</span>{p.size}</p>
@@ -38,7 +39,7 @@ const facts = [...t.facts, ...(p.forest ? [t.forest] : [])];
     </PageHero>
     <section class="tell wrap"><h2 class="sr">{t.about}</h2>
       <Ink text={p.about[0]} class="tell__big" />
-      <div class="tell__side"><p class="lead">{p.about[1]}</p><ul class="ticks">{facts.map((f) => <li><Icon name="seal-check" />{f}</li>)}</ul></div>
+      <div class="tell__side">{p.about.slice(1).map((x) => <p class="lead">{x}</p>)}<ul class="ticks">{facts.map((f) => <li><Icon name="seal-check" />{f}</li>)}</ul></div>
     </section>
     {p.from && (
       <section class="plants">
@@ -46,17 +47,17 @@ const facts = [...t.facts, ...(p.forest ? [t.forest] : [])];
         <h2 class="h3">{t.from}</h2><p class="head-font">{p.from.map((x) => <span>{x}</span>)}</p>
       </section>
     )}
-    <section class="glasses wrap"><h2 class="h2" data-words>{t.good}</h2>
+    {p.good && <section class="glasses wrap"><h2 class="h2" data-words>{t.good}</h2>
       <ul class:list={{ 'is-eight': p.good.length > 6 }} data-pour>{p.good.map(([k, v], i) => <li style={`--i:${i};--n:${p.good.length - 1}`}><Icon name={p.icons[i]} /><h3 class="h3">{k}</h3><p>{v}</p></li>)}</ul>
-    </section>
+    </section>}
     <Origin lang={lang} item={p.key} />
-    <div class="duo">
+    {p.inside && <div class="duo">
       <section class="duo__in"><video data-film="gold" data-auto data-poster="/media/film/gold-w.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><h2 class="h2">{t.inside}</h2><div><dl>{p.inside.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>{p.insideNote && <p>{p.insideNote}</p>}</div></section>
       <section class="duo__take"><h2 class="h2">{t.take}</h2><dl>{p.take.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
-    </div>
-    <div class="wrap"><section class="care"><h2 class="h3"><Icon name="care" />{t.care}</h2><div><ul class="drops">{p.care.map((x) => <li>{x}</li>)}</ul><p>{t.note}</p></div></section></div>
+    </div>}
+    {p.care && <div class="wrap"><section class="care"><h2 class="h3"><Icon name="care" />{t.care}</h2><div><ul class="drops">{p.care.map((x) => <li>{x}</li>)}</ul><p>{t.note}</p></div></section></div>}
   </article>
-  <Talk lang={lang} faq={faq} say={c.orderText(p)} item={item} />
+  {faq && <Talk lang={lang} faq={faq} say={c.orderText(p)} item={item} />}
   <section class="ask ask--one">
     <video data-film={p.key === 'petek' ? 'plate' : 'sieve'} data-auto data-poster={`/media/film/${p.key === 'petek' ? 'plate' : 'sieve'}-w.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="pool"><p class="h2 head-font">{p.name}, {p.price} ₼</p><a class="btn btn--ink" href={wa(c.orderText(p))} target="_blank" rel="noopener"><Icon name="whatsapp" />{c.nav.order}</a><p class="ask__note">{t.how}</p></div>
