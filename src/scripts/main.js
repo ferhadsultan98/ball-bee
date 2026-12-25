@@ -60,4 +60,4 @@ if (!saving) {
 }
 
 // One visit, one line in the panel (pages/bee/hit.js); whoever works in the panel is not counted.
-try { if (!sessionStorage.seen && !localStorage.isAuthenticated) { sessionStorage.seen = 1; setTimeout(() => navigator.sendBeacon('/bee/hit'), 2500); } } catch {}
+try { if (!sessionStorage.seen && !localStorage.getItem('balbee.key')) { sessionStorage.seen = 1; setTimeout(() => navigator.sendBeacon('/bee/hit'), 2500); } } catch {}

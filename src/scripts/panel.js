@@ -1,6 +1,7 @@
 // The panel (/bee): products, gallery, blog and visits, kept in the old site's Firebase and Cloudinary.
 import { DB, PRESET, UPLOAD } from '../data/db.js';
 import { $, $$ } from './dom.js';
+import { key, signOut } from './key.js';
 import { initScrollbar } from './scrollbar.js';
 
 const L = ['az', 'en', 'ru']; const LANG = { az: 'Azərbaycan', en: 'İngilis', ru: 'Rus' };
@@ -14,8 +15,8 @@ const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d
 const two = (n) => String(n).padStart(2, '0');
 const grams = (g) => (g >= 1000 ? `${String(g / 1000).replace('.', ',')} kq` : `${g} qram`);
 
-const db = async (path, method = 'GET', body) => {
-  const r = await fetch(`${DB}/${path}.json`, { method, ...(body !== undefined && { body: JSON.stringify(body) }) });
+const db = async (path, method = 'GET', body, more = '') => {
+  const r = await fetch(`${DB}/${path}.json?auth=${await key()}${more}`, { method, ...(body !== undefined && { body: JSON.stringify(body) }) });
   if (!r.ok) throw new Error(r.status); return r.json();
 };
 let data = null; let visits = null;
@@ -97,7 +98,7 @@ const open = ({ title, body, wide, save, drop, ready }) => {
 const v = (form, name) => (form.elements[name]?.value ?? '').replace(/\r/g, '').trim();
 /** Only what differs from the site's own text is written; an emptied field gives the site's own text back. */
 const mine = (value, was) => (value && value !== (was ?? '') ? value : null);
-const next = async (path) => { const r = await fetch(`${DB}/${path}.json?shallow=true`); if (!r.ok) throw new Error(r.status); return Math.max(-1, ...Object.keys((await r.json()) ?? {}).map(Number).filter(Number.isFinite)) + 1; };
+const next = async (path) => { const all = await db(path, 'GET', undefined, '&shallow=true'); return Math.max(-1, ...Object.keys(all ?? {}).map(Number).filter(Number.isFinite)) + 1; };
 const HINT = { own: 'Boşaltsanız, saytın əvvəlki mətni qayıdır.', new: 'Boş qalsa, saytda Azərbaycan mətni görünür.' };
 const remove = (path) => async () => { const old = await db(path); await db(path, 'DELETE'); return () => db(path, 'PUT', old); };
 
@@ -201,7 +202,7 @@ const blog = () => {
 const look = { q: '', land: '', page: 0 };
 const device = (a) => { const phone = /Mobi|Android|iPhone/i.test(a); const name = /Instagram/.test(a) ? 'Instagram' : /Edg\//.test(a) ? 'Edge' : /OPR\//.test(a) ? 'Opera' : /SamsungBrowser/.test(a) ? 'Samsung' : /Firefox/.test(a) ? 'Firefox' : /Chrome|CriOS/.test(a) ? 'Chrome' : /Safari/.test(a) ? 'Safari' : ''; return [phone, [phone ? 'Telefon' : 'Kompüter', name].filter(Boolean).join(', ')]; };
 const visitors = async () => {
-  if (!visits) { room.innerHTML = head('Ziyarətçilər', 'Sayta nə vaxt, haradan və hansı cihazdan girilib.') + '<div class="wait wrap"></div>'; try { const all = await fetch(`${DB}/visitorIPs.json?orderBy=%22$key%22&limitToLast=1000`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }); visits = Object.entries(all ?? {}).filter(([, x]) => x).map(([id, x]) => ({ id, ...x })).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp))); } catch { return fail(); } if (tab() !== 'visitors') return; }
+  if (!visits) { room.innerHTML = head('Ziyarətçilər', 'Sayta nə vaxt, haradan və hansı cihazdan girilib.') + '<div class="wait wrap"></div>'; try { const all = await db('visitorIPs', 'GET', undefined, '&orderBy=%22$key%22&limitToLast=1000'); visits = Object.entries(all ?? {}).filter(([, x]) => x).map(([id, x]) => ({ id, ...x })).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp))); } catch { return fail(); } if (tab() !== 'visitors') return; }
   const lands = Object.entries(visits.reduce((o, x) => { const k = x.country || 'Məlum deyil'; o[k] = (o[k] ?? 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
   room.innerHTML = head('Ziyarətçilər', 'Sayta nə vaxt, haradan və hansı cihazdan girilib.') + `<div class="guests wrap"><div class="guests__find">${icon('magnifying-glass')}<input type="search" placeholder="Ölkə, şəhər və ya cihaz" aria-label="Axtar" value="${esc(look.q)}" /></div><div class="guests__lands" role="group" aria-label="Ölkə"><button type="button" data-land="" aria-pressed="${!look.land}">Hamısı <b>${visits.length}</b></button>${lands.slice(0, 7).map(([k, n]) => `<button type="button" data-land="${esc(k)}" aria-pressed="${look.land === k}">${esc(k)} <b>${n}</b></button>`).join('')}</div><div data-list></div></div>`;
   const list = $('[data-list]');
@@ -225,5 +226,5 @@ const fail = () => { room.innerHTML = '<div class="none wrap"><p>Baza cavab verm
 const paint = () => { $$('[data-tab]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.tab === tab())); $$('[aria-current]').forEach((a) => a.setAttribute('aria-current', 'page')); if (data) ROOMS[tab()](); };
 const start = async () => { room.innerHTML = '<div class="crown"></div><div class="wait wrap"></div>'; paint(); try { await load(); } catch { return fail(); } paint(); };
 addEventListener('hashchange', () => { paint(); scrollTo({ top: 0, behavior: 'instant' }); });
-$('[data-out]').onclick = () => { localStorage.removeItem('isAuthenticated'); location.assign('/login'); };
+$('[data-out]').onclick = signOut;
 initScrollbar(); start();

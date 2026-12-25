@@ -3,5 +3,9 @@
 export const DB = import.meta.env.PUBLIC_DB || 'https://ball-bee-default-rtdb.firebaseio.com';
 export const UPLOAD = import.meta.env.PUBLIC_UPLOAD || 'https://api.cloudinary.com/v1_1/dbiltdpxh/image/upload';
 export const PRESET = 'farhadsultan';
-/** Name and password of the panel, as a hash (PBKDF2). A new one: node tools/gate.mjs */
-export const GATE = import.meta.env.PUBLIC_GATE || 'a22807012865618b65805c09d71d5670d6bb478761fca319ae44b64d21a0d18f';
+// Signing in to the panel is Firebase's own (Authentication, e-mail and password). The key only names the project;
+// what may be read and written is decided by the database's rules (tools/firebase-rules.json).
+const KEY = 'AIzaSyA10P0eLd-NWyUunvcqx42ggvKb7jHMRs0';
+const MOCK = import.meta.env.PUBLIC_AUTH;
+export const SIGN_IN = MOCK ? `${MOCK}/sign` : `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${KEY}`;
+export const RENEW = MOCK ? `${MOCK}/renew` : `https://securetoken.googleapis.com/v1/token?key=${KEY}`;

@@ -1,0 +1,25 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "products": { ".read": true, ".write": "auth != null && auth.uid === 'OWNER_UID'" },
+    "blogPosts": { ".read": true, ".write": "auth != null && auth.uid === 'OWNER_UID'" },
+    "gallery": { ".read": true, ".write": "auth != null && auth.uid === 'OWNER_UID'" },
+    "content": { ".read": "auth != null && auth.uid === 'OWNER_UID'", ".write": "auth != null && auth.uid === 'OWNER_UID'" },
+    "visitorIPs": {
+      ".read": "auth != null && auth.uid === 'OWNER_UID'",
+      ".write": "auth != null && auth.uid === 'OWNER_UID'",
+      "$visit": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['timestamp', 'userAgent'])",
+        "timestamp": { ".validate": "newData.isString() && newData.val().length < 40" },
+        "userAgent": { ".validate": "newData.isString() && newData.val().length < 1000" },
+        "country": { ".validate": "newData.isString() && newData.val().length < 100" },
+        "region": { ".validate": "newData.isString() && newData.val().length < 100" },
+        "city": { ".validate": "newData.isString() && newData.val().length < 100" },
+        "ip": { ".validate": "auth != null && auth.uid === 'OWNER_UID' && newData.isString() && newData.val().length < 60" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
