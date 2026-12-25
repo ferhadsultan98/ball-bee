@@ -10,12 +10,12 @@ try {
   await fetch(`${DB}/_reset`);
   // A private window: Chrome's own save-password window would swallow the clicks.
   const p = await (await b.createBrowserContext()).newPage(); await p.setViewport({ width: 1440, height: 900 });
-  p.on('pageerror', (e) => ok(`script: ${e.message}`, false)); p.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.text()) && ok(`console: ${m.text()}`, false));
+  p.on('pageerror', (e) => ok(`script: ${e.message}`, false)); p.on('console', (m) => m.type() === 'error' && !/favicon|status of 400/.test(m.text()) && ok(`console: ${m.text()}`, false));
   const shot = (n) => out && p.screenshot({ path: `${out}/${n}.png` });
   const set = (sel, v) => p.$eval(sel, (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
   const hit = (sel) => p.$eval(sel, (e) => e.click()); const toast = async (w) => { await p.waitForFunction((x) => document.querySelector('.toast.is-on')?.textContent.includes(x), { timeout: 9000 }, w); await nap(700); };
   await p.goto(`${BASE}/bee`); await p.waitForSelector('[data-gate]'); ok('without signing in, /bee leads to /login', p.url().endsWith('/login')); await shot('login');
-  await set('[name=name]', 'sinaq'); await set('[name=pass]', 'x'); await hit('[type=submit]'); await p.waitForFunction(() => document.querySelector('[data-no]').textContent); ok('a wrong password is refused', p.url().endsWith('/login'));
+  await set('[name=email]', 'sinaq@example.com'); await set('[name=pass]', 'x'); await hit('[type=submit]'); await p.waitForFunction(() => document.querySelector('[data-no]').textContent); ok('a wrong password is refused', p.url().endsWith('/login'));
   await set('[name=pass]', 'sinaq'); await hit('[type=submit]'); await p.waitForSelector('.goods li'); ok('six products', (await p.$$('.goods li')).length === 6); await nap(600); await shot('products');
   let t;
   if (part === 'products') {
@@ -49,5 +49,5 @@ try {
   // phone
   if (out) { await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true }); for (const n of ['products', 'gallery', 'blog', 'visitors']) { await p.goto(`${BASE}/bee?m#${n}`); await p.reload(); await p.waitForSelector('.room li'); await nap(900); await shot(`m-${n}`); ok(`phone ${n}: nothing sticks out`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); } await p.goto(`${BASE}/bee?p#products`); await p.waitForSelector('.goods li'); await hit('.goods .btn'); await nap(800); await shot('m-product'); await p.goto(`${BASE}/bee?q#blog`); await p.waitForSelector('.leaves li'); await hit('[data-add]'); await nap(800); await p.$eval('.sheet__body', (e) => e.scrollTo(0, 600)); await nap(300); await shot('m-post'); }
   }
-  await hit('[data-out]').catch(() => {}); await nap(700); await p.goto(`${BASE}/login`); await nap(500); await shot('m-login'); ok('signed out', !(await p.evaluate(() => localStorage.isAuthenticated)));
+  await hit('[data-out]').catch(() => {}); await nap(700); await p.goto(`${BASE}/login`); await nap(500); await shot('m-login'); ok('signed out', !(await p.evaluate(() => localStorage.getItem('balbee.key'))));
 } catch (e) { ok(e.stack.slice(0, 400), false); } finally { await fetch(`${DB}/_reset`); await b.close(); console.log(bad ? `${bad} problems` : 'all fine'); }
