@@ -32,5 +32,6 @@ export default defineConfig({
   integrations: [together],
   devToolbar: { enabled: false },
   build: { format: 'file', inlineStylesheets: 'auto' },
-  vite: { build: { chunkSizeWarningLimit: 900 } },
+  // sanitize-html loads an ES module with require(), which Netlify's functions refuse: it goes into our own code instead.
+  vite: { build: { chunkSizeWarningLimit: 900 }, ssr: { noExternal: ['sanitize-html', 'htmlparser2', 'postcss', 'launder', 'is-plain-object', 'escape-string-regexp', 'picocolors', 'nanoid', 'source-map-js', 'dayjs', 'domhandler', 'domutils', 'domelementtype', 'dom-serializer', 'entities'] } },
 });

@@ -97,8 +97,7 @@ export const live = async (now = false) => {
       const texts = posts && postsOf(posts);
       renew({ products: list.length ? list : null, posts: texts?.length ? texts : null, gallery: gallery && galleryOf(gallery), updated: days.pop() });
     }
-    seen = Date.now(); going = null;
-  })();
+  })().catch((e) => { whole = false; console.error('Backend data not used:', e); }).finally(() => { seen = Date.now(); going = null; });
   await going; return whole;
 };
 

@@ -1,7 +1,7 @@
 // Uses the panel like its owner, against stand-ins for the database: node tools/panel.mjs <products|rest> [folder for pictures]
 import { launch } from './browser.mjs';
 import { writeFileSync } from 'node:fs';
-const BASE = process.env.BASE || 'http://localhost:4398'; const DB = 'http://localhost:4397'; const [part, out] = process.argv.slice(2);
+const BASE = process.env.BASE || 'http://localhost:4398'; const DB = process.env.DB || 'http://localhost:4397'; const [part, out] = process.argv.slice(2);
 const b = await launch(['--mute-audio']); let bad = 0;
 const ok = (what, v) => { console.log(v ? 'ok ' : 'BAD', what); if (!v) bad++; };
 const text = async (u) => (await fetch(BASE + u)).text(); const nap = (ms) => new Promise((r) => setTimeout(r, ms));
