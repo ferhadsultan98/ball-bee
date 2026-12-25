@@ -2,7 +2,7 @@
 import { FACEBOOK, INSTAGRAM, MAP, PHONE, POSTS, PRODUCTS, TOPICS, UPDATED, copy, plain, post, product, url } from '../content/index.js';
 
 export const SITE = 'https://balbee.az';
-const at = (p) => SITE + p;
+const at = (p) => (p.startsWith('https:') ? p : SITE + p);
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 const me = { '@id': ORG_ID };
@@ -31,9 +31,9 @@ export const productLd = (lang, item) => {
   const p = product(lang, item);
   const page = at(url(lang, 'products', p.slug));
   return {
-    '@type': 'Product', '@id': `${page}#product`, name: p.full ?? p.name, description: p.about.join(' '), url: page, image: [at(`/og/${p.key}.jpg`), at(`/media/photo/${p.photo}.webp`)], category: copy[lang].nav.products, inLanguage: lang,
+    '@type': 'Product', '@id': `${page}#product`, name: p.full ?? p.name, description: p.about.join(' '), url: page, image: p.pic ? [p.pic.og, p.pic.src] : [at(`/og/${p.key}.jpg`), at(`/media/photo/${p.photo}.webp`)], category: copy[lang].nav.products, inLanguage: lang,
     brand: { '@type': 'Brand', name: 'BalBee' }, manufacturer: me, countryOfOrigin: { '@type': 'Country', name: 'AZ' }, weight: { '@type': 'QuantitativeValue', value: p.grams, unitCode: 'GRM' },
-    additionalProperty: [...p.inside, ...(p.from ? [[copy[lang].products.from, p.from.join(', ')]] : [])].map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+    additionalProperty: [...(p.inside ?? []), ...(p.from ? [[copy[lang].products.from, p.from.join(', ')]] : [])].map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
     offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'AZN', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', url: page, seller: me },
   };
 };
@@ -45,10 +45,10 @@ const ABOUT = { real: [wiki('Honey', 'Honey')], trio: [wiki('Bee pollen', 'Bee_p
 
 export const postLd = (lang, item) => {
   const p = post(lang, item);
-  const text = p.body ?? [p.lead, ...p.parts.flatMap((x) => [x.h, ...(x.p ?? []), ...(x.list ?? [])])];
+  const text = p.html ? [p.html.replace(/<\/(p|h2|h3|li|blockquote)>/g, '\n').replace(/<[^>]+>/g, '').trim()] : p.body ?? [p.lead, ...p.parts.flatMap((x) => [x.h, ...(x.p ?? []), ...(x.list ?? [])])];
   return {
-    '@type': 'BlogPosting', '@id': `${at(p.href)}#post`, headline: p.t, description: p.excerpt, inLanguage: lang, image: [at(`/og/${p.key}.jpg`), at(p.pic)], datePublished: p.date, dateModified: p.changed ?? p.date,
-    author: p.author ? { '@type': 'Person', name: p.author, worksFor: me } : { ...me, '@type': 'Organization', name: 'BalBee', url: at(url(lang, 'about')) }, publisher: me, mainEntityOfPage: { '@id': `${at(p.href)}#page` }, about: ABOUT[p.key],
+    '@type': 'BlogPosting', '@id': `${at(p.href)}#post`, headline: p.t, description: p.excerpt, inLanguage: lang, image: [at(p.og ?? `/og/${p.key}.jpg`), at(p.pic)], datePublished: p.date, dateModified: p.changed ?? p.date,
+    author: p.author ? { '@type': 'Person', name: p.author, worksFor: me } : { ...me, '@type': 'Organization', name: 'BalBee', url: at(url(lang, 'about')) }, publisher: me, mainEntityOfPage: { '@id': `${at(p.href)}#page` }, ...(ABOUT[p.key] && { about: ABOUT[p.key] }),
     ...(p.sources && { citation: p.sources.map(([name, u]) => ({ '@type': 'CreativeWork', name, url: u })) }), articleBody: text.map(plain).join('\n\n'),
   };
 };

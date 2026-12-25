@@ -6,13 +6,13 @@ import { PRODUCTS, copy, product, url } from '../content/index.js';
 const { lang } = Astro.props;
 const c = copy[lang];
 const t = c.more.compare;
-const two = ['mese-cemen', 'dag'].map((k) => product(lang, PRODUCTS.find((p) => p.key === k)));
+const two = ['mese-cemen', 'dag'].map((k) => PRODUCTS.find((p) => p.key === k)).filter(Boolean).map((p) => product(lang, p));
 ---
-<section class="versus">
+{two.length === 2 && <section class="versus">
   <h2 class="h2 wrap" data-words>{t.title}</h2>
   <div class="versus__two">{two.map((p) => (
     <article>
-      <img src={`/media/photo/${p.photo}.webp`} width={sizes[p.photo][0]} height={sizes[p.photo][1]} alt="" loading="lazy" />
+      <img src={p.pic?.src ?? `/media/photo/${p.photo}.webp`} width={p.pic?.w ?? sizes[p.photo][0]} height={p.pic?.h ?? sizes[p.photo][1]} alt="" loading="lazy" />
       <div>
         <h3 class="h2">{p.name}</h3>
         <dl><div><dt>{t.where}</dt><dd>{t[p.key].where}</dd></div><div><dt>{t.trait}</dt><dd>{t[p.key].trait}</dd></div><div><dt>{t.plants}</dt><dd>{p.from.join(', ')}</dd></div></dl>
@@ -20,4 +20,4 @@ const two = ['mese-cemen', 'dag'].map((k) => product(lang, PRODUCTS.find((p) => 
       </div>
     </article>
   ))}</div>
-</section>
+</section>}

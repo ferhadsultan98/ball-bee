@@ -7,19 +7,19 @@ import Notes from '../../../components/Notes.astro';
 import Reads from '../../../components/Reads.astro';
 import Share from '../../../components/Share.astro';
 import Versus from '../../../components/Versus.astro';
-import { LANGS, POSTS, copy, day, post, postPath, rich, url } from '../../../content/index.js';
+import { POSTS, copy, day, post, postPath, rich, url } from '../../../content/index.js';
 import { postLd } from '../../../data/ld.js';
-export const getStaticPaths = () => LANGS.flatMap((lang) => POSTS.map((item) => ({ params: { lang, post: item.slug[lang] }, props: { item } })));
 const { lang } = Astro.params;
-const { item } = Astro.props;
+const item = POSTS.find((p) => p.slug[lang] === Astro.params.post);
+if (!item) return new Response(null, { status: 404 });
 const c = copy[lang];
 const t = c.blog;
 const p = post(lang, item);
 ---
-<Base lang={lang} title={`${p.title ?? p.t} | BalBee`} description={p.excerpt} path={postPath(item)} here="blog" type="article" image={`/og/${p.key}.jpg`} date={p.date} trail={[[c.nav.blog, url(lang, 'blog')], [p.t, p.href]]} data={[postLd(lang, item)]}>
+<Base lang={lang} title={`${p.title ?? p.t} | BalBee`} description={p.excerpt} path={postPath(item)} here="blog" type="article" image={p.og ?? `/og/${p.key}.jpg`} date={p.date} trail={[[c.nav.blog, url(lang, 'blog')], [p.t, p.href]]} data={[postLd(lang, item)]}>
   <article>
     <header class="paper"><img src={p.pic} width={p.w} height={p.h} alt="" fetchpriority="high" /><div><Crumbs lang={lang} up="blog" /><h1>{p.t}</h1><p>{t.by}: {p.author ?? <a href={url(lang, 'about')}>BalBee</a>}<br /><time datetime={p.date}>{day(lang, p.date)}</time>, {p.min} {t.min}</p></div></header>
-    {p.body ? <div class="read wrap">{p.body.map((x) => <p>{x}</p>)}<p class="small">{c.home.good.note}</p></div> : (
+    {p.html ? <div class="read read--own wrap"><div set:html={p.html} /></div> : p.body ? <div class="read wrap">{p.body.map((x) => <p>{x}</p>)}<p class="small">{c.home.good.note}</p></div> : (
       <Fragment>
         <div class="read wrap"><p>{p.lead}</p></div>
         {p.table && <Versus lang={lang} table={p.table} />}

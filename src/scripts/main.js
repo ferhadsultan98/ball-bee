@@ -58,3 +58,6 @@ if (!saving) {
   const rest = () => { $$('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }); waiting.forEach(picture); };
   if (document.readyState === 'complete') rest(); else addEventListener('load', rest, { once: true });
 }
+
+// One visit, one line in the panel (pages/bee/hit.js); whoever works in the panel is not counted.
+try { if (!sessionStorage.seen && !localStorage.isAuthenticated) { sessionStorage.seen = 1; setTimeout(() => navigator.sendBeacon('/bee/hit'), 2500); } } catch {}

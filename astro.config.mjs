@@ -1,4 +1,6 @@
 import { defineConfig } from 'astro/config';
+import netlify from '@astrojs/netlify';
+import node from '@astrojs/node';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -24,8 +26,12 @@ export default defineConfig({
   site: 'https://balbee.az',
   // Addresses stay exactly as they were on the old site: /az/products, without a slash at the end.
   trailingSlash: 'never',
+  // Pages are written when they are asked for, from the texts here and the backend. TRY=1 builds for a test on this computer.
+  output: 'server',
+  adapter: process.env.TRY ? node({ mode: 'standalone' }) : netlify(),
   integrations: [together],
   devToolbar: { enabled: false },
   build: { format: 'file', inlineStylesheets: 'auto' },
-  vite: { build: { chunkSizeWarningLimit: 900 } },
+  // sanitize-html loads an ES module with require(), which Netlify's functions refuse: it goes into our own code instead.
+  vite: { build: { chunkSizeWarningLimit: 900 }, ssr: { noExternal: ['sanitize-html', 'htmlparser2', 'postcss', 'launder', 'is-plain-object', 'escape-string-regexp', 'picocolors', 'nanoid', 'source-map-js', 'dayjs', 'domhandler', 'domutils', 'domelementtype', 'dom-serializer', 'entities'] } },
 });

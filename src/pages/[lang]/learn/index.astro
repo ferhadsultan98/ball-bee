@@ -5,7 +5,6 @@ import Door from '../../../components/Door.astro';
 import Say from '../../../components/Say.astro';
 import Tip from '../../../components/Tip.astro';
 import { FILM, LANGS, TOPICS, copy, everywhere, url } from '../../../content/index.js';
-export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const c = copy[lang];
 const t = c.home.learn;

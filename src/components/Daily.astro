@@ -4,7 +4,7 @@ import Art from './Art.astro';
 import { PRODUCTS, copy, product, url } from '../content/index.js';
 const { lang } = Astro.props;
 const c = copy[lang];
-const list = PRODUCTS.map((p) => product(lang, p));
+const list = PRODUCTS.map((p) => product(lang, p)).filter((p) => p.take);
 ---
 <section class="daily wrap">
   <h2 class="h2" data-words>{c.more.daily}</h2>

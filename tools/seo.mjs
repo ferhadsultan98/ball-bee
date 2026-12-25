@@ -1,9 +1,9 @@
-// Everything a search engine reads, checked in the built site: node tools/seo.mjs   (after a build, no browser needed)
+// Everything a search engine reads, checked in the built site: node tools/snap.mjs, then node tools/seo.mjs
 import { existsSync, readFileSync } from 'node:fs';
 const SITE = 'https://balbee.az';
-const map = readFileSync('dist/sitemap.xml', 'utf8');
+const map = readFileSync('tools/out/pages/sitemap.xml', 'utf8');
 const urls = [...map.matchAll(/<loc>https:\/\/balbee\.az(.*?)<\/loc>/g)].map((m) => m[1]);
-const file = (u) => `dist${u}.html`;
+const file = (u) => `tools/out/pages${u}.html`;
 const un = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&amp;/g, '&');
 const text = (h) => un(h.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace(/ ([.,?!»”:])/g, '$1');
 let bad = 0; const say = (...a) => { bad++; console.log(...a); };
@@ -21,13 +21,13 @@ for (const u of urls) {
   const alt = Object.fromEntries([...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
   if (alt[lang] !== SITE + u || Object.keys(alt).length !== 4) say(u, 'hreflang');
   for (const a of Object.values(alt)) { const o = a.replace(SITE, ''); if (!existsSync(file(o)) || !readFileSync(file(o), 'utf8').includes(`hreflang="${lang}" href="${SITE + u}"`)) say(u, 'hreflang without an answer from', o); }
-  const og = one(/<meta property="og:image" content="([^"]+)"/).replace(SITE, ''); if (!existsSync(`dist${og}`)) say(u, 'share picture missing', og);
+  const og = one(/<meta property="og:image" content="([^"]+)"/).replace(SITE, ''); if (!existsSync(`dist/client${og}`)) say(u, 'share picture missing', og);
   if ((h.match(/<h1/g) || []).length !== 1) say(u, 'h1 count');
   const heads = [...h.slice(h.indexOf('<main')).matchAll(/<h([1-6])/g)].map((m) => +m[1]);
   heads.forEach((n, i) => { if (i && n > heads[i - 1] + 1) say(u, `heading jumps from h${heads[i - 1]} to h${n}`); });
   for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/ alt(=|\s|>)/.test(m[0])) say(u, 'picture without alt', m[0].slice(0, 90));
   const body = text(h.slice(h.indexOf('<main'), h.indexOf('</main>')));
-  for (const m of h.matchAll(/href="(\/[^"#]*)"/g)) { const p = m[1]; if (/^\/(fonts|media|og|_astro)|\.\w+$/.test(p)) { if (!existsSync(`dist${p}`)) say(u, 'file missing', p); } else { if (!existsSync(file(p))) say(u, 'dead link', p); if (p !== u) (into[p] ??= new Set()).add(u); } }
+  for (const m of h.matchAll(/href="(\/[^"#]*)"/g)) { const p = m[1]; if (/^\/(fonts|media|og|_astro)|\.\w+$/.test(p)) { if (!existsSync(`dist/client${p}`)) say(u, 'file missing', p); } else { if (!existsSync(file(p))) say(u, 'dead link', p); if (p !== u) (into[p] ??= new Set()).add(u); } }
   const graph = JSON.parse(one(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) && h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const ids = new Set(graph.map((n) => n['@id']).filter(Boolean));
   for (const n of graph) { for (const t of [n['@type']].flat()) types[t] = (types[t] || 0) + 1; if (/undefined|null/.test(JSON.stringify(n))) say(u, 'empty value in', n['@type']); }

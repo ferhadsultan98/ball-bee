@@ -5,7 +5,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 const HOST = 'balbee.az';
 const key = readdirSync('public').find((f) => /^[0-9a-f]{32}\.txt$/.test(f)).slice(0, -4);
-const urlList = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+const urlList = [...await (await fetch('https://balbee.az/sitemap.xml')).text().matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 console.log(`${urlList.length} addresses, first: ${urlList[0]}`);
 if (process.argv.includes('--send')) {
   const live = await fetch(`https://${HOST}/${key}.txt`).then((r) => r.ok && r.text()).catch(() => false);

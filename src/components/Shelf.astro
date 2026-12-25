@@ -3,7 +3,8 @@
 import Art from './Art.astro';
 import { PRODUCTS, product, url } from '../content/index.js';
 const { lang } = Astro.props;
-const row = ['petek', 'mese-cemen', 'zabrus', 'dag', 'perqa', 'tozcuq'].map((k) => product(lang, PRODUCTS.find((p) => p.key === k)));
+const first = ['petek', 'mese-cemen', 'zabrus', 'dag', 'perqa', 'tozcuq'];
+const row = [...PRODUCTS.filter((p) => !first.includes(p.key)), ...first.map((k) => PRODUCTS.find((p) => p.key === k)).filter(Boolean)].slice(0, 6).map((p) => product(lang, p));
 ---
 <ul class="shelf">{row.map((p) => (
   <li><a href={url(lang, 'products', p.slug)}>

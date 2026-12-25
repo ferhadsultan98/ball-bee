@@ -2,9 +2,8 @@
 // it costs nothing and is written from the same texts and prices as the pages.
 import { FACEBOOK, INSTAGRAM, PHONE_LABEL, POSTS, PRODUCTS, TOPICS, UPDATED, copy, post, product, url } from '../content/index.js';
 const at = (p) => `https://balbee.az${p}`;
-const c = copy.en;
 const item = (name, href, text) => `- [${name}](${at(href)}): ${text}`;
-export const GET = () => new Response(`# BalBee
+export const GET = () => { const c = copy.en; return new Response(`# BalBee
 
 > ${c.about.description} ${c.home.lead}
 
@@ -33,4 +32,4 @@ ${POSTS.map((x) => post('en', x)).map((p) => item(p.t, p.href, p.lead ?? p.excer
 
 ${item(c.nav.about, url('en', 'about'), c.about.description)}
 ${item(c.nav.contact, url('en', 'contact'), c.contact.lead)}
-`, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+`, { headers: { 'content-type': 'text/plain; charset=utf-8' } }); };

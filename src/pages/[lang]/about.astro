@@ -7,7 +7,6 @@ import Flora from '../../components/Flora.astro';
 import Visit from '../../components/Visit.astro';
 import sizes from '../../data/photos.json';
 import { LANGS, copy, everywhere, url } from '../../content/index.js';
-export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const c = copy[lang];
 const t = c.about;

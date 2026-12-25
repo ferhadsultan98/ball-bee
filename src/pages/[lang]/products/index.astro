@@ -9,7 +9,6 @@ import Icon from '../../../components/Icon.astro';
 import Talk from '../../../components/Talk.astro';
 import { LANGS, PRODUCTS, UPDATED, copy, day, everywhere, product, url, wa } from '../../../content/index.js';
 import { faqLd, shelfLd } from '../../../data/ld.js';
-export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const c = copy[lang];
 const t = c.products;

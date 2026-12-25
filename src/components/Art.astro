@@ -2,11 +2,11 @@
 // A product in its surroundings: the two honeys stand in front of the forest and the hills, the rest on honey light.
 import sizes from '../data/photos.json';
 const { item, alt = '', eager = false, class: cls } = Astro.props;
-const [w, h] = sizes[item.photo];
-const bg = { 'mese-cemen': 'bg-forest', dag: 'bg-hills' }[item.key];
-const full = ['zabrus', 'perqa'].includes(item.key);
+const [w, h] = item.pic ? [item.pic.w, item.pic.h] : sizes[item.photo];
+const bg = !item.pic && { 'mese-cemen': 'bg-forest', dag: 'bg-hills' }[item.key];
+const full = Boolean(item.pic) || ['zabrus', 'perqa'].includes(item.key);
 ---
-<span class:list={['art', `art--${item.key}`, { 'art--full': full }, cls]}>
+<span class:list={['art', !item.pic && `art--${item.key}`, { 'art--full': full }, cls]}>
   {bg && <img class="art__bg" src={`/media/photo/${bg}.webp`} width="1200" height="1000" alt="" loading={eager ? 'eager' : 'lazy'} />}
-  <img class="art__pic" src={`/media/photo/${item.photo}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+  <img class="art__pic" src={item.pic?.src ?? `/media/photo/${item.photo}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} />
 </span>
